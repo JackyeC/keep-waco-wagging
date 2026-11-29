@@ -97,9 +97,10 @@ describe("stay report closings", () => {
 });
 
 describe("photo placeholders", () => {
-  it("asks for DOGS album photos and does not name a dog", () => {
-    assert.equal(photoPlaceholders.length, 6);
+  it("keeps scrapbook slots open and labels holiday art as illustration", () => {
+    assert.equal(photoPlaceholders.length, 3);
     for (const placeholder of photoPlaceholders) {
+      assert.equal(placeholder.page, "Go-home scrapbook");
       assert.match(placeholder.need, /DOGS album/);
       assert.equal(placeholder.need.includes("Shiloh"), false);
       assert.equal(placeholder.need.includes("Stella"), false);
@@ -109,6 +110,13 @@ describe("photo placeholders", () => {
     for (const photo of holidayRealPhotos) {
       assert.equal(photo.alt.includes("Shiloh"), false);
       assert.equal(photo.caption.includes("Shiloh"), false);
+    }
+    for (const window of holidayWindows) {
+      if (!window.artwork) continue;
+      assert.match(window.artwork.src, /illustration\.webp$/);
+      assert.match(window.artwork.alt, /illustration/i);
+      assert.match(window.artwork.alt, /not a photograph of a client dog/i);
+      assert.equal(window.artwork.alt.includes("Shiloh"), false);
     }
   });
 });

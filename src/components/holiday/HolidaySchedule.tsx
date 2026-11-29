@@ -49,9 +49,6 @@ function HolidayCard({ window }: { window: HolidayWindow }) {
             sizes="(max-width: 768px) 100vw, 360px"
             className="object-cover"
           />
-          <p className="absolute bottom-2 left-2 rounded-full bg-cream/90 px-2.5 py-1 text-[10px] font-medium tracking-[0.12em] text-label-muted uppercase">
-            Seasonal artwork
-          </p>
         </div>
       ) : (
         <div className="flex aspect-[16/9] items-center justify-center bg-sage-100">
@@ -178,8 +175,7 @@ export function HolidaySchedule({
             </h3>
             <p className="dek mt-2 max-w-2xl text-[14.5px]">
               These are real photos already on the site. None of them are labeled
-              with a dog&apos;s name, and the seasonal pictures above are artwork,
-              not clients.
+              with a dog&apos;s name.
             </p>
             <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
               {holidayRealPhotos.map((photo) => (
@@ -204,25 +200,27 @@ export function HolidaySchedule({
             </div>
           </div>
 
-          <div className="mt-10">
-            <p className="eyebrow tracking-[0.22em]">Waiting on real photos</p>
-            <h3 className="heading mt-1.5 text-[clamp(1.5rem,2.5vw,2rem)]">
-              Holiday client photos still needed
-            </h3>
-            <p className="dek mt-2 max-w-2xl text-[14.5px]">
-              These boxes stay empty until a real photo from the DOGS album is
-              ready. They are not stand-in dogs.
-            </p>
-            <div className="mt-5 grid gap-3 md:grid-cols-3">
-              {holidayPhotoPlaceholders.map((placeholder) => (
-                <PhotoPlaceholderCard
-                  key={placeholder.id}
-                  slot={placeholder.slot}
-                  need={placeholder.need}
-                />
-              ))}
+          {holidayPhotoPlaceholders.length > 0 ? (
+            <div className="mt-10">
+              <p className="eyebrow tracking-[0.22em]">Waiting on real photos</p>
+              <h3 className="heading mt-1.5 text-[clamp(1.5rem,2.5vw,2rem)]">
+                Holiday client photos still needed
+              </h3>
+              <p className="dek mt-2 max-w-2xl text-[14.5px]">
+                These boxes stay empty until a real photo from the DOGS album is
+                ready. They are not stand-in dogs.
+              </p>
+              <div className="mt-5 grid gap-3 md:grid-cols-3">
+                {holidayPhotoPlaceholders.map((placeholder) => (
+                  <PhotoPlaceholderCard
+                    key={placeholder.id}
+                    slot={placeholder.slot}
+                    need={placeholder.need}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </>
       )}
     </section>

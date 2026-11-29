@@ -56,8 +56,8 @@ export const holidayWindows: readonly HolidayWindow[] = [
     summary:
       "If you are traveling for Hanukkah, we would love to have your dog. Book the nights you need. Weekday daycare still runs Monday through Friday.",
     artwork: {
-      src: "/pictures/holiday/hanukkah-still-life.jpg",
-      alt: "Seasonal artwork of a lit menorah on linen. Not a client photo and not a dog.",
+      src: "/pictures/holiday/hanukkah-illustration.webp",
+      alt: "Illustration of a painted dog resting beside nine Hanukkah candles, not a photograph of a client dog.",
     },
   },
   {
@@ -70,8 +70,8 @@ export const holidayWindows: readonly HolidayWindow[] = [
       "Christmas spots are filling up. December 24 to 26 is the holiday boarding window, and holiday nights add $10 a night.",
     fillingUp: true,
     artwork: {
-      src: "/pictures/holiday/christmas-still-life.jpg",
-      alt: "Seasonal artwork of a wreath, sage ribbon, and warm lights. Not a client photo and not a dog.",
+      src: "/pictures/holiday/christmas-illustration.webp",
+      alt: "Illustration of a painted dog asleep beside a small Christmas tree, not a photograph of a client dog.",
     },
   },
   {
@@ -83,8 +83,8 @@ export const holidayWindows: readonly HolidayWindow[] = [
     summary:
       "New Year's boarding runs December 31 to January 1. Holiday nights add $10 a night. We keep the house calm: no fireworks and no loud noisemakers.",
     artwork: {
-      src: "/pictures/holiday/new-year-still-life.jpg",
-      alt: "Seasonal artwork of ribbon and rosemary on a cream table. Not a client photo and not a dog.",
+      src: "/pictures/holiday/new-year-illustration.webp",
+      alt: "Illustration of a painted dog asleep on a sage sofa with rosemary and a gold ribbon, not a photograph of a client dog.",
     },
   },
 ];
@@ -142,28 +142,10 @@ export type PhotoPlaceholder = {
 };
 
 /**
- * Spots that need a real photo from Jackye's DOGS album.
- * These are not filled with stand-in dogs.
+ * Per-stay scrapbook slots. Fill each one from the DOGS album for that dog.
+ * Holiday calendar art is illustration and is not listed here.
  */
 export const photoPlaceholders: readonly PhotoPlaceholder[] = [
-  {
-    id: "hanukkah-stay",
-    slot: "Hanukkah card",
-    page: "Holiday calendar",
-    need: "A real photo from a Hanukkah stay or camp day. Upload it from the DOGS album. Do not add a dog's name unless the file name already names them.",
-  },
-  {
-    id: "christmas-stay",
-    slot: "Christmas boarding card",
-    page: "Holiday calendar",
-    need: "A real photo from the December 24 to 26 boarding window. Upload it from the DOGS album. Do not add a dog's name unless the file name already names them.",
-  },
-  {
-    id: "new-years-stay",
-    slot: "New Year's card",
-    page: "Holiday calendar",
-    need: "A real photo from a New Year's stay. Upload it from the DOGS album. Do not add a dog's name unless the file name already names them.",
-  },
   {
     id: "scrapbook-moment",
     slot: "Best moment",
