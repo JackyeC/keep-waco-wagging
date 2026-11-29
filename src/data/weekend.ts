@@ -59,7 +59,7 @@ export const weekendSaturdayStops = [
   {
     id: "brotherwell",
     title: "Brotherwell Brewing",
-    when: "Afternoon patio",
+    when: "Mon–Wed 4–9 PM · Thu 4–11 PM · Fri–Sat noon–11 PM · Sun noon–7 PM",
     place: "Bridge Street",
     address: "400 E Bridge St, Waco, TX",
     copy: "If the day turns into an afternoon around Bridge Street, Brotherwell is another locally rooted stop. Leashed dogs are welcome in the outdoor area.",
@@ -70,12 +70,12 @@ export const weekendSaturdayStops = [
 
 export const weekendParkPick = {
   title: "North Waco Park",
-  when: "Early or late in the heat",
+  when: "Cooler weather is a great time for a walk",
   place: "North Waco",
   address: "North Waco Park, Waco, TX",
-  copy: "Outdoor space and walking areas for leashed dogs and their people. Go early or late during hot weather, and skip it if the pavement fails the 7-second test.",
+  copy: "Outdoor space and walking areas for leashed dogs and their people. Dress for the weather, bring water, and skip the walk if the ground is icy or your dog is cold-sensitive.",
   dogNote:
-    "Leashed dogs. Bring water. A park is not automatically a good outing for every dog — reactive or heat-sensitive dogs may be happier at home.",
+    "Leashed dogs. Dress for the weather and bring water. Skip it if the ground is icy or your dog is cold-sensitive — a park is not automatically a good outing for every dog.",
   href: "/dog-friendly-waco/north-waco-park",
   directoryHref: "/dog-friendly-waco/north-waco-park",
 } as const;

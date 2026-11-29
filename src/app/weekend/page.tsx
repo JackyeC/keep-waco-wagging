@@ -84,7 +84,7 @@ function PlaceCard({
 }
 
 export default function WeekendPage() {
-  const upcomingEvents = getUpcomingEvents().slice(0, 4);
+  const upcomingEvents = getUpcomingEvents().slice(0, 8);
   const currentCamp = getCurrentDaycareTheme();
   const campWeek = currentCamp ?? getNextDaycareTheme();
   const campEyebrow = currentCamp
