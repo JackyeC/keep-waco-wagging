@@ -1,5 +1,6 @@
 import { designPhotos } from "@/data/designPhotos";
 import { weddingDogChaperone } from "@/data/eventCare";
+import { roverPrices } from "@/data/rover";
 import { cityConfig, ctas } from "@/lib/site";
 import type { IncludedItem, ServiceStep } from "@/components/service/ServicePageSections";
 
@@ -350,7 +351,7 @@ export const servicePages: Record<string, ServicePageConfig> = {
         "Camp Clayton is our small-group, home-based doggie daycare in our Waco home, serving dog families across the area. Every dog gets one-on-one time, plenty of love, puzzles and Kongs, supervised play, real rest, and a spot on the couch with us. Every week brings a new theme, but every day is built around the dog in front of us.",
       facts: [
         "Monday–Friday · 8 AM–6 PM",
-        "From $37 per day",
+        `From ${roverPrices.daycare.standard}`,
         "Small, carefully matched groups",
         "Meet-and-greet required",
       ],
@@ -429,7 +430,7 @@ export const servicePages: Record<string, ServicePageConfig> = {
       title: "Book a day at Camp Clayton",
       scriptWord: "Camp Clayton",
       subtitle:
-        "$37 per day · Monday–Friday, 8 AM–6 PM. Choose one day, several days or a regular weekday schedule. No full-week commitment is required. Availability is confirmed on Rover.",
+        `${roverPrices.daycare.standard} · Monday–Friday, 8 AM–6 PM. Choose one day, several days or a regular weekday schedule. No full-week commitment is required. Availability is confirmed on Rover.`,
       primary: {
         label: "Book a Day on Rover",
         href: cityConfig.rover.profileUrl,

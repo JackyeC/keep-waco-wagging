@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   holidayCare,
   holidayRealPhotos,
+  holidayScheduleLead,
   holidayStatusLabel,
   holidayWindows,
   getHolidayStatus,
@@ -21,9 +22,10 @@ const holidayPhotoPlaceholders = photoPlaceholders.filter(
   (placeholder) => placeholder.page === "Holiday calendar",
 );
 
-function statusClass(status: ReturnType<typeof getHolidayStatus>, fillingUp?: boolean) {
+function statusClass(status: ReturnType<typeof getHolidayStatus>, booked?: boolean) {
   if (status === "done") return "border-border text-label-muted";
-  if (status === "now" || fillingUp) return "border-rose/40 bg-rose/10 text-rose-deep";
+  if (booked) return "border-wag-sage/40 bg-sage-100 text-sage-ink";
+  if (status === "now") return "border-rose/40 bg-rose/10 text-rose-deep";
   return "border-wag-sage/30 text-sage-ink";
 }
 
@@ -37,7 +39,7 @@ function HolidayCard({ window }: { window: HolidayWindow }) {
       className={cn(
         "flex h-full flex-col overflow-hidden rounded-[20px] border bg-soft-cream",
         done ? "border-border opacity-80" : "border-border",
-        window.fillingUp && !done && "border-rose/40",
+        window.booked && !done && "border-wag-sage/40",
       )}
     >
       {window.artwork ? (
@@ -59,7 +61,7 @@ function HolidayCard({ window }: { window: HolidayWindow }) {
         <p
           className={cn(
             "w-fit rounded-full border px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase",
-            statusClass(status, window.fillingUp),
+            statusClass(status, window.booked),
           )}
         >
           {label}
@@ -69,6 +71,14 @@ function HolidayCard({ window }: { window: HolidayWindow }) {
         </h3>
         <p className="mt-1 text-[13px] font-medium text-label-muted">{window.dateLabel}</p>
         <p className="body-light mt-3 flex-1 text-[14px]">{window.summary}</p>
+        {window.booked ? (
+          <Link
+            href="/camp-waco#calendar"
+            className="mt-4 text-[13.5px] font-medium text-sage-ink underline"
+          >
+            See camp days
+          </Link>
+        ) : null}
       </div>
     </article>
   );
@@ -108,8 +118,7 @@ export function HolidaySchedule({
           <span className="font-script font-normal text-rose">our Waco home</span>
         </h2>
         <p className="dek mx-auto mt-3 max-w-2xl text-[15px]">
-          Thanksgiving is wrapped. Hanukkah, Christmas, and New Year&apos;s are
-          the boarding windows still ahead. Direct boarding is {holidayCare.directNightly}.
+          {holidayScheduleLead} Direct boarding is {holidayCare.directNightly}.
           Holiday nights add {holidayCare.holidayNightAddOn}.
         </p>
       </div>
@@ -154,6 +163,9 @@ export function HolidaySchedule({
           >
             New customers, book on Rover
           </a>
+          <Link href="/camp-waco#calendar" className="btn-pill btn-sage px-6 py-3">
+            See camp days
+          </Link>
           {compact ? (
             <Link href="/camp-waco#holidays" className="btn-pill btn-rose-outline px-6 py-3">
               Full holiday calendar
