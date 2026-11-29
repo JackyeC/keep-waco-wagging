@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   holidayCare,
   holidayRealPhotos,
+  holidayScheduleLead,
   holidayStatusLabel,
   holidayWindows,
   getHolidayStatus,
@@ -21,14 +22,16 @@ const EM_DASH = "\u2014";
 describe("2026 holiday boarding windows", () => {
   const byId = Object.fromEntries(holidayWindows.map((window) => [window.id, window]));
 
-  it("marks Thanksgiving done on November 29, 2026 and keeps the later holidays bookable", () => {
+  it("marks Thanksgiving done on November 29, 2026 and keeps later holidays on the calendar", () => {
     const now = chicagoNoon("2026-11-29");
     assert.equal(getHolidayStatus(byId.thanksgiving, now), "done");
     assert.equal(holidayStatusLabel(byId.thanksgiving, now), "Wrapped");
     assert.equal(getHolidayStatus(byId.hanukkah, now), "upcoming");
     assert.equal(getHolidayStatus(byId.christmas, now), "upcoming");
-    assert.equal(holidayStatusLabel(byId.christmas, now), "Spots filling up");
+    assert.equal(holidayStatusLabel(byId.christmas, now), "Booked");
+    assert.equal(byId.christmas.booked, true);
     assert.equal(getHolidayStatus(byId["new-years"], now), "upcoming");
+    assert.equal(holidayStatusLabel(byId["new-years"], now), "On the calendar");
   });
 
   it("treats Hanukkah as current from December 4 through December 12", () => {
@@ -37,10 +40,17 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(getHolidayStatus(byId.hanukkah, chicagoNoon("2026-12-13")), "done");
   });
 
-  it("uses the Christmas boarding window and the New Year's overnight", () => {
-    assert.equal(byId.christmas.startsOn, "2026-12-24");
-    assert.equal(byId.christmas.endsOn, "2026-12-26");
-    assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-25")), "now");
+  it("uses the booked Christmas nights and the New Year's overnight", () => {
+    assert.equal(byId.christmas.startsOn, "2026-12-23");
+    assert.equal(byId.christmas.endsOn, "2026-12-27");
+    assert.equal(byId.christmas.dateLabel, "Wednesday, December 23 through Sunday, December 27, 2026");
+    assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-22")), "upcoming");
+    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-22")), "Booked");
+    assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-23")), "now");
+    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-25")), "Booked");
+    assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-27")), "now");
+    assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-28")), "done");
+    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-28")), "Wrapped");
     assert.equal(byId["new-years"].startsOn, "2026-12-31");
     assert.equal(byId["new-years"].endsOn, "2027-01-01");
     assert.equal(getHolidayStatus(byId["new-years"], chicagoNoon("2027-01-01")), "now");
@@ -50,11 +60,34 @@ describe("2026 holiday boarding windows", () => {
   it("states the direct holiday rate, daycare hours, and who books where", () => {
     assert.equal(holidayCare.directNightly, "$40 a night");
     assert.equal(holidayCare.holidayNightAddOn, "+$10 a night");
-    assert.equal(holidayCare.daycareRate, "$37 per dog per day");
+    assert.equal(holidayCare.daycareRate, "$35 per dog per day");
     assert.match(holidayCare.daycareHours, /Monday through Friday, 8 AM to 6 PM/);
     assert.match(holidayCare.meetAndGreet, /meet and greet is required/);
     assert.equal(holidayCare.roverUrl, "https://www.rover.com/sit/jackyc91388");
     assert.equal(holidayCare.roverUrl, cityConfig.rover.referralUrl);
+  });
+
+  it("says Christmas boarding is booked and points people to camp days", () => {
+    assert.equal(
+      holidayScheduleLead,
+      "Thanksgiving is wrapped, and Christmas boarding is booked. Hanukkah and New Year's are the boarding windows still ahead. If you need care over Christmas, ask about camp days.",
+    );
+    assert.equal(
+      byId.christmas.summary,
+      "Christmas boarding is booked. December 23 through 27 is full, past our 5-dog overnight cap. Ask about camp days! 💜",
+    );
+    assert.equal(byId.christmas.summary.toLowerCase().includes("filling"), false);
+    assert.equal(byId.christmas.summary.toLowerCase().includes("book your"), false);
+    const santa = daycareThemes.find((theme) => theme.name === "Santa Paws Week");
+    assert.ok(santa);
+    assert.equal(
+      santa.note,
+      "Christmas boarding is booked for December 23 through 27. Ask about camp days! 💜",
+    );
+    for (const body of [holidayScheduleLead, byId.christmas.summary, santa.note ?? "", stayReportClosings.christmas]) {
+      assert.equal(body.toLowerCase().includes("filling up"), false, body);
+      assert.equal(body.toLowerCase().includes("spots"), false, body);
+    }
   });
 
   it("rolls Pawsgiving week off the live camp calendar after Thanksgiving", () => {
@@ -71,6 +104,7 @@ describe("2026 holiday boarding windows", () => {
       holidayCare.meetAndGreet,
       holidayCare.existingClients,
       holidayCare.newCustomers,
+      holidayScheduleLead,
       ...Object.values(stayReportClosings),
     ];
     for (const body of bodies) {
@@ -80,14 +114,14 @@ describe("2026 holiday boarding windows", () => {
 });
 
 describe("stay report closings", () => {
-  it("uses the owner's Thanksgiving, Christmas, and Hanukkah lines", () => {
+  it("uses the approved Thanksgiving, Christmas, and Hanukkah lines", () => {
     assert.equal(
       stayReportClosings.thanksgiving,
       "Thanks for trusting us with [Dog] over Thanksgiving! Want [him/her] back? Book [Dog]'s next stay with us on Rover anytime. And if you have a minute, a review there means the world to a small Waco family business. 💜",
     );
     assert.equal(
       stayReportClosings.christmas,
-      "Thanks for trusting us with [Dog]! Christmas spots are filling up fast, so if you're traveling for the holidays, book [Dog]'s stay with us on Rover soon. A review there would mean the world to our little Waco family business, too. 💜",
+      "Thanks for trusting us with [Dog]! Christmas boarding is booked. Ask about camp days at keepwacowagging.com/camp-waco. A review on Rover would mean the world to our little Waco family business, too. 💜",
     );
     assert.equal(
       stayReportClosings.hanukkah,

@@ -6,11 +6,11 @@ import { cityConfig } from "@/lib/site";
  */
 export const roverPrices = {
   boarding: {
-    /** Verified against the live Rover listing 2026-11-20 */
-    standard: "$45 per night",
+    /** Owner-confirmed Rover rates, 2026-11-29. Holiday and add-on lines below stay as last verified. */
+    standard: "$40 per night",
     holiday: "$50 per night",
     additionalDog: "+$36 per dog, per night",
-    puppy: "$50 per night",
+    puppy: "+$10 per night",
     additionalCat: "+$21 per cat, per night",
     extendedStay7Plus: "$45 per night",
     pickupDropoffRoundTrip: "+$40 per round trip",
@@ -23,11 +23,11 @@ export const roverPrices = {
     puppy: "$15 per visit",
   },
   daycare: {
-    /** Verified against the live Rover listing 2026-11-20 */
-    standard: "$37 per day",
+    /** Owner-confirmed Rover rates, 2026-11-29. Holiday and add-on lines below stay as last verified. */
+    standard: "$35 per day",
     holiday: "$45 per day",
     additionalDog: "+$30 per dog, per day",
-    puppy: "$41 per day",
+    puppy: "+$10 per day",
     bathingGrooming: "+$25 each",
     pickupDropoffPerDay: "$40 per day",
   },
@@ -42,8 +42,8 @@ export const roverPrices = {
 
 /** Public-facing starting-rate lines for landing pages (Rover-labeled). */
 export const roverPublicStartingRates = {
-  boarding: "From $45/night on Rover",
-  daycare: "From $37/day on Rover",
+  boarding: "From $40/night on Rover",
+  daycare: "From $35/day on Rover",
 } as const;
 
 export type RoverRateLine = {

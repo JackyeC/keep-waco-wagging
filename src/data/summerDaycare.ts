@@ -575,7 +575,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Nice-list certificates",
       "Holiday enrichment rotation",
     ],
-    note: "The Christmas boarding window is December 24 to 26. Spots are filling up. Holiday nights add $10 a night on direct boarding ($40 a night).",
+    note: "Christmas boarding is booked for December 23 through 27. Ask about camp days! 💜",
   },
   {
     week: 31,
