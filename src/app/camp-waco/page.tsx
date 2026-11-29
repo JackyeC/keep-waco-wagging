@@ -9,6 +9,9 @@ import { servicePageMetadata } from "@/lib/metadata";
 
 const config = getServicePage("summer-daycare");
 
+/** Holiday labels are rendered on the server. Refresh them with the events calendar. */
+export const revalidate = 600;
+
 export const metadata: Metadata = servicePageMetadata(
   "/camp-waco",
   config.seo.title,

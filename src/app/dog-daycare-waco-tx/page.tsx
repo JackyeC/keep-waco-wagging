@@ -8,6 +8,9 @@ import { servicePageMetadata } from "@/lib/metadata";
 
 const config = getPetCareLanding("dog-daycare-waco-tx");
 
+/** Holiday labels are rendered on the server. Refresh them with the events calendar. */
+export const revalidate = 600;
+
 export const metadata: Metadata = servicePageMetadata(
   config.path,
   config.seo.title,
