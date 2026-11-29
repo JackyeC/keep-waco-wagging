@@ -74,7 +74,7 @@ describe("2026 holiday boarding windows", () => {
     );
     assert.equal(
       byId.christmas.summary,
-      "Christmas boarding is booked. December 23 through 27 is full, past our 5-dog overnight cap. Ask about camp days! 💜",
+      "Christmas boarding is booked. Ask about camp days! 💜",
     );
     assert.equal(byId.christmas.summary.toLowerCase().includes("filling"), false);
     assert.equal(byId.christmas.summary.toLowerCase().includes("book your"), false);
