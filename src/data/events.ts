@@ -114,7 +114,7 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     title: "Pet Photos with Santa",
     start: "2026-11-16T10:00:00-06:00",
     end: "2026-12-14T20:00:00-06:00",
-    dateLabel: "Mondays, November 16–December 14",
+    dateLabel: "Mondays, November 30–December 14",
     timeLabel: "Appointment times vary",
     venue: "Richland Mall",
     address: "6001 W. Waco Dr., Waco, TX",
@@ -127,10 +127,10 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     whyShare:
       "A pet-specific holiday tradition with multiple dates, giving Waco families time to plan instead of scrambling at the last minute.",
     sourceUrl:
-      "https://richlandmall.com/store/santas_workshop/event/pet-photos-with-santa",
+      "https://www.richlandmall.com/store/santas_workshop/event/pet-photos-with-santa",
     sourceLabel: "Richland Mall",
     featured: true,
-    lastVerified: "2026-11-09",
+    lastVerified: "2026-11-28",
   },
   {
     id: "pet-circle-petco-adoption-nov-21-2026",
@@ -177,22 +177,24 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     id: "dash-for-daisies-december-2026",
     title: "Dash for Daisies Dachshund Derby",
     start: "2026-12-13T12:00:00-06:00",
+    end: "2026-12-13T20:00:00-06:00",
     dateLabel: "Sunday, December 13",
-    timeLabel: "Starts at noon",
+    timeLabel: "12 PM–8 PM · registration 3:30–4:30 PM · racing begins 5 PM",
     venue: "The Will",
     address: "5984 N. State Hwy 6, Waco, TX",
     category: "Dog-specific event / dachshund derby",
     dogPolicy:
-      "Dog-centered event. Bring your dachshund to race or come cheer on the weenie dogs.",
-    cost: "Current December listing does not publish a race-entry fee.",
+      "Free to enter. All dogs are welcome to hang out, and only dachshunds race.",
+    cost: "Free to enter.",
     requirements:
       "Check The Will's current event page before you go in case the race schedule changes.",
     whyShare:
       "A December return of one of Waco's most dog-specific recurring events and a fun outing for dachshund families and spectators.",
-    sourceUrl: "https://www.thewillofwaco.com/themainstage",
+    sourceUrl:
+      "https://www.thewillofwaco.com/event-details-registration/dash-for-daisies-dachshund-derby-weenie-dog-races-2026-12-13-12-00",
     sourceLabel: "The Will",
     featured: true,
-    lastVerified: "2026-11-11",
+    lastVerified: "2026-11-28",
   },
   {
     id: "waco-wonderland-2026",
@@ -217,7 +219,66 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     warning:
       "Organizers do not recommend bringing dogs Friday evening because of the fireworks show. Saturday or Sunday are the better dog options.",
     featured: true,
-    lastVerified: "2026-11-09",
+    lastVerified: "2026-11-28",
+  },
+  {
+    id: "pet-circle-half-price-adoptions-weekends-nov-dec-2026",
+    title: "Half Price Adoptions Every Weekend",
+    start: "2026-11-28T10:00:00-06:00",
+    end: "2026-12-27T17:00:00-06:00",
+    dateLabel: "Weekends, November 28–December 27",
+    timeLabel: "Sat 10 AM–5 PM · Sun 1–5 PM",
+    venue: "Pet Circle Regional Animal Center",
+    address: "2032 Circle Road, Waco, TX",
+    category: "Adoption event / rescue",
+    dogPolicy:
+      "This is a shelter visit. Leave your own dog at home unless staff ask you to bring them for a meet.",
+    cost: "All adoptions $12.",
+    whyShare:
+      "Weekend adoption fees are $12 through December 27, which makes this a good stretch of Saturdays and Sundays to meet the dogs and cats waiting at Waco's shelter.",
+    sourceUrl: "https://www.petcirclewaco.org/Events/Weekends",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-11-29",
+  },
+  {
+    id: "pet-circle-first-friday-free-adoptions-dec-2026",
+    title: "First Friday FREE Adoptions",
+    start: "2026-12-04T12:00:00-06:00",
+    end: "2026-12-04T18:00:00-06:00",
+    dateLabel: "Friday, December 4",
+    timeLabel: "12–6 PM",
+    venue: "Pet Circle Regional Animal Center",
+    address: "2032 Circle Road, Waco, TX",
+    category: "Adoption event / rescue",
+    dogPolicy:
+      "This is a shelter visit. Leave your own dog at home unless staff ask you to bring them for a meet.",
+    cost: "Adoption fees are waived.",
+    whyShare:
+      "On the first Friday of the month, Pet Circle waives adoption fees, so December 4 is a straightforward day to meet animals at the shelter.",
+    sourceUrl: "https://www.petcirclewaco.org/Events/First-Friday",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-11-29",
+  },
+  {
+    id: "pet-circle-downtown-farmers-market-dec-12-2026",
+    title: "Pet Circle at the Downtown Farmers Market",
+    start: "2026-12-12T09:00:00-06:00",
+    end: "2026-12-12T13:00:00-06:00",
+    dateLabel: "Saturday, December 12",
+    timeLabel: "9 AM–1 PM",
+    venue: "Waco Downtown Farmers Market",
+    address: "200 E. Bridge St., Waco, TX",
+    category: "Dog-friendly market / rescue outreach",
+    dogPolicy:
+      "The market is dog-friendly on leash. Pet Circle's stop is an outreach booth, so don't assume adoptable animals will be onsite.",
+    cost: "Free.",
+    requirements:
+      "Outreach booth only. Do not claim or expect adoptable animals onsite.",
+    whyShare:
+      "A Saturday market stop where you can shop local with a leashed dog and talk with Pet Circle about their programs and how to support the shelter.",
+    sourceUrl: "https://www.petcirclewaco.org/Events/Farmers-Market",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-11-29",
   },
 ];
 
