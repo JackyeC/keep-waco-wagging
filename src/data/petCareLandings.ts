@@ -8,7 +8,11 @@ import {
 import { brandLanguage, cityConfig, ctas } from "@/lib/site";
 import { roverCredentialsLine } from "@/lib/roverCredentials";
 
-export type LandingPhoto = { src: string; alt: string };
+export type LandingPhoto = {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+};
 export type LandingBlock = { title: string; detail: string };
 export type LandingFaq = { question: string; answer: string };
 export type LandingPriceLine = { label: string; price: string };
@@ -186,7 +190,7 @@ export const boardingLanding: PetCareLandingConfig = {
     body: [
       "We take introductions slowly because how a stay starts matters. New dogs are given time to settle in and meet the group one at a time.",
       "Compatibility and individual temperament matter in a home-based setting. We pay attention to how a dog settles into the environment and interacts with the group, rather than treating every dog the same way.",
-      "Owners are welcome to meet Jacqueline and Todd. We do not use dog-to-dog meet-and-greets as the primary evaluation method. For a new guest, we may recommend a daycare / trial day before a longer boarding stay so we can see how they do in the home first.",
+      "A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method. For a new guest, we may recommend a daycare / trial day before a longer boarding stay so we can see how they do in the home first.",
     ],
   },
   fit: {
@@ -286,7 +290,7 @@ export const boardingLanding: PetCareLandingConfig = {
     {
       question: "How are dogs introduced?",
       answer:
-        "Slowly and intentionally. New dogs are not simply placed into a group on arrival. Owners are welcome to meet Jacqueline and Todd. We do not use dog-to-dog meet-and-greets as the primary evaluation method, and for some new guests we may recommend a daycare / trial day before a longer boarding stay.",
+        "Slowly and intentionally. New dogs are not simply placed into a group on arrival. A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method, and for some new guests we may recommend a daycare / trial day before a longer boarding stay.",
     },
     {
       question: "Is this a big group daycare-style boarding?",
@@ -316,7 +320,7 @@ export const boardingLanding: PetCareLandingConfig = {
     {
       question: "How do I book?",
       answer:
-        "Request boarding on Rover through the Platinum Scoops / Jackye & Todd profile linked from this page. That is where availability and booking terms are confirmed.",
+        "Existing clients book directly by phone or email. New customers book through Rover at rover.com/sit/jackyc91388. A meet and greet is required before a first stay. Direct boarding is $40 a night, and holiday nights add $10 a night. Rover confirms the public listing rate for new bookings.",
     },
     {
       question: "What if my dog is anxious, a senior, or a puppy?",
@@ -328,8 +332,8 @@ export const boardingLanding: PetCareLandingConfig = {
     sitePhotos.boardingHome,
     sitePhotos.boardingDogs,
     {
-      src: "/pictures/boarding-backyard.webp",
-      alt: "Dogs in a Waco backyard boarding environment",
+      src: "/pictures/library/img-1007.webp",
+      alt: "Four dogs on a leafy neighborhood walk in Waco",
     },
     sitePhotos.frenchieSinkBath,
     sitePhotos.hero,
@@ -436,7 +440,7 @@ export const daycareLanding: PetCareLandingConfig = {
     body: [
       "We take introductions slowly because how a day starts matters. New dogs are given time to settle in and meet the group one at a time.",
       "Compatibility and individual temperament matter in a home-based, intentionally managed setting with room for rest and decompression.",
-      "Owners are welcome to meet Jacqueline and Todd. We do not use dog-to-dog meet-and-greets as the primary evaluation method. A daycare / trial day is often the best first step, and for boarding guests who are new to us, we may recommend a daycare day before a longer stay.",
+      "A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method. A daycare / trial day is often the best first step, and for boarding guests who are new to us, we may recommend a daycare day before a longer stay.",
     ],
   },
   fit: {
@@ -528,7 +532,7 @@ export const daycareLanding: PetCareLandingConfig = {
     {
       question: "How are dogs introduced?",
       answer:
-        "Slowly and intentionally. Dogs are not simply placed into a group on arrival. Owners are welcome to meet Jacqueline and Todd. We do not use dog-to-dog meet-and-greets as the primary evaluation method, and a daycare / trial day is often the best first step.",
+        "Slowly and intentionally. Dogs are not simply placed into a group on arrival. A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method, and a daycare / trial day is often the best first step.",
     },
     {
       question: "Does my dog need to play all day?",

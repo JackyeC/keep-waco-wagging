@@ -1,4 +1,5 @@
 import { SummerCampCalendar } from "@/components/camp/SummerCampCalendar";
+import { HolidaySchedule } from "@/components/holiday/HolidaySchedule";
 import type { Metadata } from "next";
 import { CampClaytonExplainer } from "@/components/camp/CampClaytonExplainer";
 import { CampClaytonLifePhotos } from "@/components/camp/CampClaytonLifePhotos";
@@ -20,6 +21,7 @@ export default function CampWacoPage() {
     <ServicePageView config={config} beforeIncluded={<CampClaytonExplainer />}>
       <CampClaytonLifePhotos />
       <div className="mx-auto max-w-[1200px] px-6">
+        <HolidaySchedule id="holidays" className="mt-14" />
         <SummerCampCalendar id="calendar" variant="full" className="mt-14" />
       </div>
     </ServicePageView>

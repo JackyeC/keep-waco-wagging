@@ -3,6 +3,7 @@ import { ExternalLink, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { getUpcomingEvents } from "@/data/events";
+import { HolidaySchedule } from "@/components/holiday/HolidaySchedule";
 import { servicePageMetadata } from "@/lib/metadata";
 
 export const revalidate = 600;
@@ -46,6 +47,10 @@ export default function EventsPage() {
       </section>
 
       <Section tone="paper">
+        <HolidaySchedule id="holidays" />
+      </Section>
+
+      <Section tone="sand">
         <SectionHeading
           eyebrow="Coming up"
           title="Upcoming dog-friendly events"

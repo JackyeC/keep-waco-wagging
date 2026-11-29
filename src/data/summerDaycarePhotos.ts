@@ -25,9 +25,9 @@ export const campClaytonLifePhotos: [
 ] = [
   {
     label: "Supervised play",
-    src: "/pictures/pool-pack.webp",
-    alt: "Dogs playing together around the backyard splash pool at Camp Clayton",
-    objectPosition: "18% 58%",
+    src: "/pictures/camp-clayton/life-yard-play-smile.webp",
+    alt: "A small dog smiling in the yard at Camp Clayton",
+    objectPosition: "62% 58%",
   },
   {
     label: "One-on-one affection",
