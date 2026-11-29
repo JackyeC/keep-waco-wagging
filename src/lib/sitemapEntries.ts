@@ -38,6 +38,7 @@ const INDEXABLE_STATIC_ROUTES: {
   { route: "/contact", priority: 0.75, changeFrequency: "monthly" },
   { route: "/about", priority: 0.7, changeFrequency: "monthly" },
   { route: "/events", priority: 0.78, changeFrequency: "daily" },
+  { route: "/stay-report", priority: 0.45, changeFrequency: "weekly" },
   { route: "/weekend", priority: 0.7, changeFrequency: "weekly" },
   { route: "/yappy-hours", priority: 0.6, changeFrequency: "weekly" },
   { route: "/blog", priority: 0.55, changeFrequency: "weekly" },

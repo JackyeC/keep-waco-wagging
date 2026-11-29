@@ -10,6 +10,8 @@ import { brandLanguage, cityConfig } from "@/lib/site";
 import { roverCredentialsLine } from "@/lib/roverCredentials";
 import { testimonialExcerpt } from "@/data/testimonials";
 import { roverPrices } from "@/data/rover";
+import { HolidaySchedule } from "@/components/holiday/HolidaySchedule";
+import { holidayCare } from "@/data/holidaySchedule";
 
 function TrustStrip() {
   return (
@@ -117,10 +119,21 @@ export function PetCareServiceLanding({
               priority
               sizes="(max-width: 1024px) 100vw, 560px"
               className="object-cover"
+              style={
+                config.hero.image.objectPosition
+                  ? { objectPosition: config.hero.image.objectPosition }
+                  : undefined
+              }
             />
           </div>
         </div>
       </section>
+
+      {config.serviceKind === "boarding" ? (
+        <div className="mx-auto mt-14 max-w-[1200px] px-6">
+          <HolidaySchedule id="holidays" />
+        </div>
+      ) : null}
 
       {/* Caregivers */}
       <section className="mx-auto mt-14 max-w-[1200px] px-6">
@@ -320,6 +333,13 @@ export function PetCareServiceLanding({
         <p className="mt-4 text-[13px] font-light text-label-muted">
           {config.pricing.note}
         </p>
+        {config.serviceKind === "boarding" ? (
+          <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-body-muted">
+            Existing clients can book directly at {holidayCare.directNightly}. Holiday
+            nights add {holidayCare.holidayNightAddOn}. New customers book on Rover,
+            where the public listing rate applies. {holidayCare.meetAndGreet}
+          </p>
+        ) : null}
         <a
           href={config.hero.primaryCta.href}
           target="_blank"

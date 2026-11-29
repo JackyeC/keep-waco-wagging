@@ -7,6 +7,7 @@ import { MoveOnePurchase } from "@/components/weekend/MoveOnePurchase";
 import { ctas, cityConfig } from "@/lib/site";
 import { servicePageMetadata } from "@/lib/metadata";
 import { getUpcomingEvents } from "@/data/events";
+import { HolidaySchedule } from "@/components/holiday/HolidaySchedule";
 import {
   weekendEdition,
   weekendParkPick,
@@ -158,6 +159,10 @@ export default function WeekendPage() {
           </div>
         </Section>
       ) : null}
+
+      <Section tone="sand">
+        <HolidaySchedule id="holidays" variant="compact" />
+      </Section>
 
       <Section tone="paper">
         <p className="eyebrow tracking-[0.22em]">Easy local stops</p>

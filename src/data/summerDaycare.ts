@@ -508,6 +508,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Turkey-day photo setup",
       "Long post-play rest blocks",
     ],
+    note: "Thanksgiving Day is Thursday, November 26. That holiday boarding night is wrapped.",
   },
   {
     week: 27,
@@ -524,6 +525,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Frozen treat puzzles",
       "Cozy warm-up naps",
     ],
+    note: "Hanukkah begins at sundown on Friday, December 4.",
   },
   {
     week: 28,
@@ -540,6 +542,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Paw-print keepsakes",
       "Calm pose-and-treat practice",
     ],
+    note: "Hanukkah continues through nightfall on Saturday, December 12.",
   },
   {
     week: 29,
@@ -572,6 +575,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Nice-list certificates",
       "Holiday enrichment rotation",
     ],
+    note: "The Christmas boarding window is December 24 to 26. Spots are filling up. Holiday nights add $10 a night on direct boarding ($40 a night).",
   },
   {
     week: 31,
@@ -588,7 +592,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Low-key sound confidence games",
       "Fresh-start enrichment stations",
     ],
-    note: "Celebration stays dog-friendly and low-noise — no fireworks or loud noisemakers.",
+    note: "New Year's boarding runs December 31 to January 1. Holiday nights add $10 a night. Celebration stays dog-friendly and low-noise, with no fireworks or loud noisemakers.",
   },
 ];
 

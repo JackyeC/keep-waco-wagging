@@ -109,6 +109,11 @@ export default function PetCareHubPage() {
                   fill
                   sizes="(max-width: 768px) 100vw, 560px"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  style={
+                    "objectPosition" in path.image
+                      ? { objectPosition: String(path.image.objectPosition) }
+                      : undefined
+                  }
                 />
               </div>
               <div className="flex flex-1 flex-col px-6 py-5">

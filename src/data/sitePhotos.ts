@@ -70,8 +70,9 @@ export const sitePhotos = {
     alt: "Two brindle dogs resting together on a wood floor at home",
   },
   boardingHome: {
-    src: "/pictures/boarding-living-room.webp",
-    alt: "A dog settled by the window in a calm home environment",
+    src: "/pictures/camp-clayton/life-couch-jackye.webp",
+    alt: "Jackye Clayton on the couch with three dogs resting at home in Waco",
+    objectPosition: "center 42%",
   },
   training: {
     src: "/pictures/training-enrichment.webp",
@@ -237,8 +238,8 @@ export const sitePhotos = {
       alt: "Happy dog in a green Waco yard",
     },
     events: {
-      src: "/pictures/blog-events.webp",
-      alt: "Dogs playing in a shaded backyard",
+      src: "/pictures/library/img-9496.webp",
+      alt: "Two dogs on a golden-hour walk through a Waco neighborhood",
     },
     local: {
       src: "/pictures/boarding-home-dogs.webp",

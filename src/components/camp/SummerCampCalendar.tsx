@@ -141,11 +141,11 @@ function WeekCard({
             ))}
           </ul>
         )}
-        {theme.note && featured && (
+        {theme.note ? (
           <p className="mt-3 text-[12px] font-light text-label-muted italic">
             {theme.note}
           </p>
-        )}
+        ) : null}
         {showBooking && (
           <div className="mt-4">
             <RoverBookButton className={compact ? "px-5 py-2.5 text-[12px]" : undefined} />

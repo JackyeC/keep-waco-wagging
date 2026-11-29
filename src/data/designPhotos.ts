@@ -23,8 +23,9 @@ export const designPhotos = {
     alt: "Platinum Scoops yard service in Waco",
   },
   svcBoard: {
-    src: "/pictures/pool-property.webp",
-    alt: "Backyard splash pool at a Waco home boarding property",
+    src: "/pictures/boarding-home-dogs.webp",
+    alt: "Two brindle dogs resting together on a wood floor at home",
+    objectPosition: "center 35%",
   },
   svcTrain: {
     src: "/pictures/border-collie-joy.webp",
