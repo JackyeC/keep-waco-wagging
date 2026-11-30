@@ -335,9 +335,8 @@ export function PetCareServiceLanding({
         </p>
         {config.serviceKind === "boarding" ? (
           <p className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-body-muted">
-            Existing clients can book directly at {holidayCare.directNightly}. Holiday
-            nights add {holidayCare.holidayNightAddOn}. New customers book on Rover,
-            where the public listing rate applies. {holidayCare.meetAndGreet}
+            New customers book on Rover, where boarding is {holidayCare.publicNightly}.{" "}
+            {holidayCare.holidayPricingNote} {holidayCare.meetAndGreet}
           </p>
         ) : null}
         <a

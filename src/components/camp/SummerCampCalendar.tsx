@@ -7,6 +7,7 @@ import {
   campClayton,
   getCampClaytonSchedule,
   groupThemesByMonth,
+  holidayPortraitRateNote,
   type DaycareTheme,
 } from "@/data/summerDaycare";
 import { getThemeGallery } from "@/data/summerDaycarePhotos";
@@ -85,6 +86,11 @@ function WeekCard({
   const featured = variant === "featured";
   const compact = variant === "compact" || variant === "archive";
   const next = variant === "next";
+  const showActivities =
+    (featured || next || variant === "compact") && theme.activities.length > 0;
+  const showPortraitNote = theme.activities.some((activity) =>
+    /portrait/i.test(activity),
+  );
 
   return (
     <article
@@ -129,18 +135,23 @@ function WeekCard({
             {theme.blurb}
           </p>
         )}
-        {featured && theme.activities.length > 0 && (
-          <ul className="mt-3 space-y-1">
+        {showActivities && (
+          <ul className="mt-2.5 space-y-0.5">
             {theme.activities.map((activity) => (
               <li
                 key={activity}
-                className="text-[12.5px] font-light text-body-muted-light before:mr-2 before:text-rose before:content-['♥']"
+                className="text-[12.5px] leading-snug font-light text-body-muted-light before:mr-2 before:text-rose before:content-['♥']"
               >
                 {activity}
               </li>
             ))}
           </ul>
         )}
+        {showActivities && showPortraitNote ? (
+          <p className="mt-2 text-[12px] leading-snug text-label-muted">
+            {holidayPortraitRateNote}
+          </p>
+        ) : null}
         {theme.note ? (
           <p className="mt-3 text-[12px] font-light text-label-muted italic">
             {theme.note}

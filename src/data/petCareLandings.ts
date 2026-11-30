@@ -256,13 +256,12 @@ export const boardingLanding: PetCareLandingConfig = {
   pricing: {
     title: "Boarding rates on Rover",
     intro:
-      "These are public Rover rates from our current listing data. Final price and terms are confirmed on Rover when you request care.",
+      "Boarding on Rover is $50 per night for 1 dog, fees included. Holiday pricing is shown on Rover at booking. Final price and terms are confirmed on Rover when you request care.",
     lines: [
       {
         label: "Boarding (starting)",
         price: roverPublicStartingRates.boarding,
       },
-      { label: "Holiday and peak dates", price: roverPrices.boarding.holiday },
       { label: "Additional dog", price: roverPrices.boarding.additionalDog },
       { label: "Puppy rate", price: roverPrices.boarding.puppy },
       {
@@ -320,7 +319,7 @@ export const boardingLanding: PetCareLandingConfig = {
     {
       question: "How do I book?",
       answer:
-        "Existing clients book directly by phone or email. New customers book through Rover at rover.com/sit/jackyc91388. A meet and greet is required before a first stay. Direct boarding is $40 a night, and holiday nights add $10 a night. Rover confirms the public listing rate for new bookings.",
+        "Existing clients book directly by phone or email. New customers book through Rover at rover.com/sit/jackyc91388. A meet and greet is required before a first stay. Boarding on Rover is $50 per night, fees included. Holiday pricing is shown on Rover at booking.",
     },
     {
       question: "What if my dog is anxious, a senior, or a puppy?",
@@ -508,13 +507,12 @@ export const daycareLanding: PetCareLandingConfig = {
   pricing: {
     title: "Daycare rates on Rover",
     intro:
-      "These are public Rover rates from our current listing data. Final price and terms are confirmed on Rover when you request care.",
+      `The day rate is ${roverPrices.daycare.standard}, including holidays and peak dates. Final price and terms are confirmed on Rover when you request care.`,
     lines: [
       {
         label: "Daycare (starting)",
         price: roverPublicStartingRates.daycare,
       },
-      { label: "Holiday and peak dates", price: roverPrices.daycare.holiday },
       { label: "Additional dog", price: roverPrices.daycare.additionalDog },
       { label: "Puppy rate", price: roverPrices.daycare.puppy },
       {

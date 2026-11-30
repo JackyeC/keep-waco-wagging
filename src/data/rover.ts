@@ -6,14 +6,13 @@ import { cityConfig } from "@/lib/site";
  */
 export const roverPrices = {
   boarding: {
-    /** Owner-confirmed Rover rates, 2026-11-29. Holiday and add-on lines below stay as last verified. */
-    standard: "$40 per night",
-    holiday: "$50 per night",
-    additionalDog: "+$36 per dog, per night",
-    puppy: "+$10 per night",
-    additionalCat: "+$21 per cat, per night",
-    extendedStay7Plus: "$45 per night",
-    pickupDropoffRoundTrip: "+$40 per round trip",
+    /** Public Rover totals for 1 dog, fees included. Checked 2026-11-30. No separate holiday price is shown here. */
+    standard: "$50 per night",
+    additionalDog: "+$40 per dog, per night",
+    puppy: "$56 per night",
+    additionalCat: "+$24 per cat, per night",
+    extendedStay7Plus: "$50 per night",
+    pickupDropoffRoundTrip: "+$45 per round trip",
   },
   dropIn: {
     standard: "$13 per visit",
@@ -23,9 +22,8 @@ export const roverPrices = {
     puppy: "$15 per visit",
   },
   daycare: {
-    /** Owner-confirmed Rover rates, 2026-11-29. Holiday and add-on lines below stay as last verified. */
+    /** Owner-confirmed 2026-11-30. This day rate includes holidays and peak dates. */
     standard: "$35 per day",
-    holiday: "$45 per day",
     additionalDog: "+$30 per dog, per day",
     puppy: "+$10 per day",
     bathingGrooming: "+$25 each",
@@ -42,7 +40,7 @@ export const roverPrices = {
 
 /** Public-facing starting-rate lines for landing pages (Rover-labeled). */
 export const roverPublicStartingRates = {
-  boarding: "From $40/night on Rover",
+  boarding: "From $50 per night on Rover, fees included",
   daycare: "From $35/day on Rover",
 } as const;
 
@@ -61,7 +59,6 @@ export const roverRateCategories: readonly RoverRateCategory[] = [
     title: "Boarding in the sitter's home",
     lines: [
       { label: "Boarding", price: roverPrices.boarding.standard },
-      { label: "Holiday and peak dates", price: roverPrices.boarding.holiday },
       { label: "Additional dog", price: roverPrices.boarding.additionalDog },
       { label: "Puppy rate", price: roverPrices.boarding.puppy },
       { label: "Additional cat", price: roverPrices.boarding.additionalCat },
@@ -83,7 +80,6 @@ export const roverRateCategories: readonly RoverRateCategory[] = [
     title: "Doggy day care",
     lines: [
       { label: "Standard daycare", price: roverPrices.daycare.standard },
-      { label: "Holiday and peak dates", price: roverPrices.daycare.holiday },
       { label: "Additional dog", price: roverPrices.daycare.additionalDog },
       { label: "Puppy rate", price: roverPrices.daycare.puppy },
       { label: "Bathing or grooming add-on", price: roverPrices.daycare.bathingGrooming },
