@@ -575,7 +575,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Nice-list certificates",
       "Holiday enrichment rotation",
     ],
-    note: "Christmas boarding is booked for December 23 through 27. Ask about camp days! 💜",
+    note: "Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜",
   },
   {
     week: 31,
