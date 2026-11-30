@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { getCampClaytonSchedule } from "@/data/summerDaycare";
+import { campClayton, getCampClaytonSchedule } from "@/data/summerDaycare";
 import { cityConfig, primaryNav, servicesNav } from "@/lib/site";
 
 function chicagoNoon(isoDate: string): Date {
@@ -39,6 +39,16 @@ describe("Camp Clayton discovery", () => {
     assert.match(card, /\$35|bookingRateLine/);
     assert.equal(card.toLowerCase().includes("sold out"), false);
     assert.equal(card.toLowerCase().includes("santa"), false);
+  });
+
+  it("lists camp hours as every day, including Christmas and New Year's", () => {
+    const hours = "Every day, 8 AM–6 PM, including Christmas and New Year's";
+    assert.equal(campClayton.hours, hours);
+    assert.equal(campClayton.bookingRateLine.includes(hours), true);
+    assert.equal(campClayton.hours.toLowerCase().includes("monday"), false);
+    const page = readFileSync("src/data/servicePages.ts", "utf8");
+    assert.match(page, /campClayton\.hoursShort/);
+    assert.equal(page.includes("Monday–Friday, 8 AM–6 PM"), false);
   });
 
   it("uses search phrases a dog parent would type", () => {

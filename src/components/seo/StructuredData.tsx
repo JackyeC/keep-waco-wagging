@@ -112,6 +112,24 @@ export function ServicePageJsonLd({
     })),
   };
 
+  if (config.slug === "camp-waco") {
+    service.hoursAvailable = {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday",
+      ],
+      opens: "08:00",
+      closes: "18:00",
+      description: "Every day, 8 AM–6 PM, including Christmas and New Year's",
+    };
+  }
+
   if (offer?.price) {
     service.offers = {
       "@type": "Offer",

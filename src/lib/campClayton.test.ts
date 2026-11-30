@@ -348,5 +348,9 @@ describe("Camp Clayton booking and photos", () => {
     assert.equal(page.seo.title.includes("Camp Waco"), false);
     assert.equal(page.seo.description.includes("China Spring"), false);
     assert.equal(page.seo.description.includes("in Waco"), true);
+    assert.match(
+      page.seo.description,
+      /open every day 8 AM–6 PM, including Christmas and New Year's/,
+    );
   });
 });

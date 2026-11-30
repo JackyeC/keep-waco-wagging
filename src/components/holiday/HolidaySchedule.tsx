@@ -131,7 +131,7 @@ export function HolidaySchedule({
 
       <div className="mt-6 rounded-[22px] border border-border bg-soft-cream px-6 py-6">
         <p className="font-display text-[1.2rem] font-semibold text-serif-ink">
-          Weekday daycare runs {holidayCare.daycareHours}, starting at{" "}
+          Camp is open {holidayCare.daycareHours}, starting at{" "}
           {holidayCare.daycareRate}
         </p>
         <p className="body-light mt-2 max-w-3xl text-[14.5px]">
