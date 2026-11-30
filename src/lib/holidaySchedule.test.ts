@@ -28,7 +28,7 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(holidayStatusLabel(byId.thanksgiving, now), "Wrapped");
     assert.equal(getHolidayStatus(byId.hanukkah, now), "upcoming");
     assert.equal(getHolidayStatus(byId.christmas, now), "upcoming");
-    assert.equal(holidayStatusLabel(byId.christmas, now), "Booked");
+    assert.equal(holidayStatusLabel(byId.christmas, now), "Filling up");
     assert.equal(byId.christmas.booked, true);
     assert.equal(getHolidayStatus(byId["new-years"], now), "upcoming");
     assert.equal(holidayStatusLabel(byId["new-years"], now), "On the calendar");
@@ -45,9 +45,9 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(byId.christmas.endsOn, "2026-12-27");
     assert.equal(byId.christmas.dateLabel, "Wednesday, December 23 through Sunday, December 27, 2026");
     assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-22")), "upcoming");
-    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-22")), "Booked");
+    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-22")), "Filling up");
     assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-23")), "now");
-    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-25")), "Booked");
+    assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-25")), "Filling up");
     assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-27")), "now");
     assert.equal(getHolidayStatus(byId.christmas, chicagoNoon("2026-12-28")), "done");
     assert.equal(holidayStatusLabel(byId.christmas, chicagoNoon("2026-12-28")), "Wrapped");
@@ -67,10 +67,10 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(holidayCare.roverUrl, cityConfig.rover.referralUrl);
   });
 
-  it("says Christmas boarding is booked and points people to camp days", () => {
+  it("says Christmas boarding is filling up and points people to camp days", () => {
     assert.equal(
       holidayScheduleLead,
-      "Thanksgiving is wrapped, and Christmas boarding is booked. Hanukkah and New Year's are the boarding windows still ahead. If you need care over Christmas, ask about camp days.",
+      "Thanksgiving is wrapped, and Christmas boarding is filling up. Hanukkah and New Year's are the boarding windows still ahead. If you need care over Christmas, ask about camp days.",
     );
     assert.equal(
       byId.christmas.summary,
@@ -81,14 +81,14 @@ describe("2026 holiday boarding windows", () => {
     assert.ok(santa);
     assert.equal(
       santa.note,
-      "Christmas boarding is booked for December 23 through 27. Ask about camp days! 💜",
+      "Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜",
     );
-    for (const body of [holidayScheduleLead, santa.note ?? "", stayReportClosings.christmas]) {
-      assert.equal(body.toLowerCase().includes("filling up"), false, body);
-    }
     for (const body of [holidayScheduleLead, byId.christmas.summary, santa.note ?? "", stayReportClosings.christmas]) {
+      assert.equal(body.toLowerCase().includes("filling up"), true, body);
+      assert.equal(body.toLowerCase().includes("booked"), false, body);
       assert.equal(body.toLowerCase().includes("spots"), false, body);
     }
+    assert.equal(holidayStatusLabel(byId.christmas).toLowerCase().includes("booked"), false);
   });
 
   it("rolls Pawsgiving week off the live camp calendar after Thanksgiving", () => {
@@ -122,7 +122,7 @@ describe("stay report closings", () => {
     );
     assert.equal(
       stayReportClosings.christmas,
-      "Thanks for trusting us with [Dog]! Christmas boarding is booked. Ask about camp days at keepwacowagging.com/camp-waco. A review on Rover would mean the world to our little Waco family business, too. 💜",
+      "Thanks for trusting us with [Dog]! Christmas boarding is filling up. Ask about camp days at keepwacowagging.com/camp-waco. A review on Rover would mean the world to our little Waco family business, too. 💜",
     );
     assert.equal(
       stayReportClosings.hanukkah,

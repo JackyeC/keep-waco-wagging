@@ -32,14 +32,14 @@ export type HolidayWindow = {
   startsOn: string;
   endsOn: string;
   summary: string;
-  /** Christmas boarding is booked. Do not apply this to other holidays. */
+  /** Christmas boarding is filling up. Do not apply this to other holidays. */
   booked?: boolean;
   artwork?: { src: string; alt: string };
 };
 
 /** Lead line for the holiday schedule. Christmas boarding is not offered as open. */
 export const holidayScheduleLead =
-  "Thanksgiving is wrapped, and Christmas boarding is booked. Hanukkah and New Year's are the boarding windows still ahead. If you need care over Christmas, ask about camp days.";
+  "Thanksgiving is wrapped, and Christmas boarding is filling up. Hanukkah and New Year's are the boarding windows still ahead. If you need care over Christmas, ask about camp days.";
 
 export const holidayWindows: readonly HolidayWindow[] = [
   {
@@ -109,7 +109,7 @@ export function holidayStatusLabel(
 ): string {
   const status = getHolidayStatus(window, now);
   if (status === "done") return "Wrapped";
-  if (window.booked) return "Booked";
+  if (window.booked) return "Filling up";
   if (status === "now") return "Happening now";
   return "On the calendar";
 }
@@ -179,7 +179,7 @@ export const stayReportClosings: Record<StayReportVariant, string> = {
   thanksgiving:
     "Thanks for trusting us with [Dog] over Thanksgiving! Want [him/her] back? Book [Dog]'s next stay with us on Rover anytime. And if you have a minute, a review there means the world to a small Waco family business. 💜",
   christmas:
-    "Thanks for trusting us with [Dog]! Christmas boarding is booked. Ask about camp days at keepwacowagging.com/camp-waco. A review on Rover would mean the world to our little Waco family business, too. 💜",
+    "Thanks for trusting us with [Dog]! Christmas boarding is filling up. Ask about camp days at keepwacowagging.com/camp-waco. A review on Rover would mean the world to our little Waco family business, too. 💜",
   hanukkah:
     "Thanks for trusting us with [Dog]! If you're traveling for Hanukkah (Dec 4–12), we'd love to have [Dog] back. Book with us on Rover anytime, and a review there means the world to our little Waco family business. 💜",
 };
