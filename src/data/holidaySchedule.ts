@@ -71,7 +71,7 @@ export const holidayWindows: readonly HolidayWindow[] = [
     startsOn: "2026-12-23",
     endsOn: "2026-12-27",
     summary:
-      "Christmas boarding is booked. Ask about camp days! 💜",
+      "Christmas boarding is filling up. Ask about camp days! 💜",
     booked: true,
     artwork: {
       src: "/pictures/holiday/christmas-illustration.webp",

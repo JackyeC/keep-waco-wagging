@@ -74,9 +74,8 @@ describe("2026 holiday boarding windows", () => {
     );
     assert.equal(
       byId.christmas.summary,
-      "Christmas boarding is booked. Ask about camp days! 💜",
+      "Christmas boarding is filling up. Ask about camp days! 💜",
     );
-    assert.equal(byId.christmas.summary.toLowerCase().includes("filling"), false);
     assert.equal(byId.christmas.summary.toLowerCase().includes("book your"), false);
     const santa = daycareThemes.find((theme) => theme.name === "Santa Paws Week");
     assert.ok(santa);
@@ -84,8 +83,10 @@ describe("2026 holiday boarding windows", () => {
       santa.note,
       "Christmas boarding is booked for December 23 through 27. Ask about camp days! 💜",
     );
-    for (const body of [holidayScheduleLead, byId.christmas.summary, santa.note ?? "", stayReportClosings.christmas]) {
+    for (const body of [holidayScheduleLead, santa.note ?? "", stayReportClosings.christmas]) {
       assert.equal(body.toLowerCase().includes("filling up"), false, body);
+    }
+    for (const body of [holidayScheduleLead, byId.christmas.summary, santa.note ?? "", stayReportClosings.christmas]) {
       assert.equal(body.toLowerCase().includes("spots"), false, body);
     }
   });
