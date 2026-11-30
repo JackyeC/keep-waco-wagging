@@ -164,6 +164,8 @@ describe("photo placeholders", () => {
     for (const photo of holidayRealPhotos) {
       assert.equal(photo.alt.includes("Shiloh"), false);
       assert.equal(photo.caption.includes("Shiloh"), false);
+      assert.equal(photo.src.toLowerCase().includes("yappy"), false);
+      assert.equal(photo.caption.toLowerCase().includes("yappy"), false);
     }
     for (const window of holidayWindows) {
       if (!window.artwork) continue;

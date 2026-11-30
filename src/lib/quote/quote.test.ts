@@ -14,7 +14,7 @@ import {
 } from "@/lib/quote/calculateQuote";
 import { formatCents, parseDollarsToCents, percentOfCents } from "@/lib/quote/money";
 import { buildSitemapEntries, sitemapExcludedPaths } from "@/lib/sitemapEntries";
-import { mainNav, secondaryNav, servicesNav } from "@/lib/site";
+import { mainNav, primaryNav, secondaryNav, servicesNav } from "@/lib/site";
 
 const DEFAULT_RATES = {
   firstDogNightlyCents: DEFAULT_FIRST_DOG_NIGHTLY_CENTS,
@@ -241,7 +241,7 @@ describe("quote route stays unpublished", () => {
   });
 
   it("is not linked from public navigation configs or chrome", () => {
-    for (const link of [...mainNav, ...secondaryNav, ...servicesNav]) {
+    for (const link of [...mainNav, ...primaryNav, ...secondaryNav, ...servicesNav]) {
       assert.notEqual(link.href, "/quote");
     }
     for (const file of [

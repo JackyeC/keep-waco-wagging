@@ -183,7 +183,7 @@ export function HolidaySchedule({
           <div className="mt-10">
             <p className="eyebrow tracking-[0.22em]">Real dogs, already in the library</p>
             <h3 className="heading mt-1.5 text-[clamp(1.5rem,2.5vw,2rem)]">
-              From walks, camp, and Yappy Hour
+              From walks and Camp Clayton
             </h3>
             <p className="dek mt-2 max-w-2xl text-[14.5px]">
               These are real photos already on the site. None of them are labeled

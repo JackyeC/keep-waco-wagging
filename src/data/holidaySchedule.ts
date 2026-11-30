@@ -132,9 +132,9 @@ export const holidayRealPhotos = [
     caption: "A real Camp Clayton yard photo",
   },
   {
-    src: "/pictures/yappy-hours/IMG_3544.webp",
-    alt: "Dogs and guests at a Yappy Hour at Brotherwell Brewing in Waco",
-    caption: "A real Yappy Hour in Waco",
+    src: "/pictures/camp-clayton/life-group-rest.webp",
+    alt: "Dogs resting together on the tile and turf during a quiet break at Camp Clayton",
+    caption: "A real Camp Clayton rest photo",
   },
 ] as const;
 
