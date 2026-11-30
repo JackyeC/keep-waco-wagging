@@ -208,8 +208,8 @@ export default function GearGuidePage() {
             <Button href={ctas.bookScoops.href} variant="sponsor" size="md">
               Book Poop Scooping
             </Button>
-            <Button href={ctas.bookPetCare.href} variant="secondary" size="md">
-              Book Daycare or Boarding
+            <Button href="/book" variant="secondary" size="md">
+              Boarding and daycare
             </Button>
             <Button href={ctas.visitShop.href} variant="ghost" size="md">
               {brandLanguage.primaryName} Merch

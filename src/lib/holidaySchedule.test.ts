@@ -70,7 +70,10 @@ describe("2026 holiday boarding windows", () => {
     assert.equal("holiday" in roverPrices.daycare, false);
     assert.equal(roverPrices.daycare.standard, "$35 per day");
     assert.equal(holidayCare.daycareRate, "$35 per dog per day");
-    assert.match(holidayCare.daycareHours, /Monday through Friday, 8 AM to 6 PM/);
+    assert.match(
+      holidayCare.daycareHours,
+      /Every day, including weekends, Christmas, and New Year's, 8 AM to 6 PM/,
+    );
     assert.match(holidayCare.meetAndGreet, /meet and greet is required/);
     assert.equal(holidayCare.roverUrl, "https://www.rover.com/sit/jackyc91388");
     assert.equal(holidayCare.roverUrl, cityConfig.rover.referralUrl);

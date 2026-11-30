@@ -33,9 +33,9 @@ export const shopExploreLinks = [
     description: "Amazon affiliate picks — leashes, cleaners, treats, and gear we use in Waco.",
   },
   {
-    label: "Book Daycare on Rover",
-    href: ctas.bookPetCare.href,
-    description: "Book boarding, daycare, or Camp Clayton days with Jackye and Todd.",
-    external: ctas.bookPetCare.href.startsWith("http"),
+    label: "Ask about daycare",
+    href: ctas.askAboutDaycare.href,
+    description: "Ask Jackye and Todd about daycare or a Camp Clayton day.",
+    external: false,
   },
 ] as const;

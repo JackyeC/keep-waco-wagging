@@ -31,6 +31,26 @@ function themeByWeek(week: number) {
 }
 
 describe("Camp Clayton week status", () => {
+  it("on November 30, 2026 shows Winter Wonderland as current and drops Pawsgiving", () => {
+    const now = chicagoNoon("2026-11-30");
+    const schedule = getCampClaytonSchedule(now);
+    const pawsgiving = themeByWeek(26);
+
+    assert.equal(schedule.current?.name, "Winter Wonderland Week");
+    assert.equal(schedule.current?.startsOn, "2026-11-30");
+    assert.equal(schedule.current?.endsOn, "2026-12-04");
+    assert.equal(schedule.next?.name, "Christmas Card Week");
+    assert.equal(getDaycareWeekStatus(pawsgiving, now), "past");
+    assert.equal(
+      schedule.comingUp.some((theme) => theme.name === "Pawsgiving Week"),
+      false,
+    );
+    assert.equal(
+      schedule.past.some((theme) => theme.name === "Pawsgiving Week"),
+      true,
+    );
+  });
+
   it("on September 11, 2026 labels Sep 7–11 as current and Apple Orchard as up next", () => {
     const now = chicagoNoon("2026-09-11");
     const workingDogs = themeByWeek(15);
@@ -248,11 +268,13 @@ describe("December camp weeks", () => {
 });
 
 describe("Camp Clayton booking and photos", () => {
-  it("keeps Rover as the only Camp Clayton booking destination", () => {
+  it("asks about daycare directly and keeps the Rover profile for boarding and reviews", () => {
     const page = getServicePage("summer-daycare");
-    assert.equal(campClayton.bookingUrl, cityConfig.rover.profileUrl);
-    assert.equal(page.hero.primary.href, cityConfig.rover.profileUrl);
-    assert.equal(page.cta.primary.href, cityConfig.rover.profileUrl);
+    assert.equal(campClayton.bookingUrl, "/contact?interest=daycare");
+    assert.equal(page.hero.primary.href, "/contact?interest=daycare");
+    assert.equal(page.hero.primary.label, "Ask about daycare");
+    assert.equal(page.cta.primary.href, "/contact?interest=daycare");
+    assert.equal(campClayton.roverProfileUrl, cityConfig.rover.profileUrl);
   });
 
   it("does not use Yappy Hour photos for Camp Clayton life or hero images", () => {

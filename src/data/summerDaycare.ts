@@ -1,10 +1,12 @@
 import { cityConfig } from "@/lib/site";
 import { getRoverDaycareStandardRate } from "@/data/rover";
 import { campClaytonThemePhotos } from "@/data/summerDaycarePhotos";
+import { daycareAskPath, daytimeCare } from "@/data/careVisit";
 
 // Camp Clayton themed daycare calendar for Keep Waco Wagging.
-// Booking always happens through Rover. Keep this file as the single source of truth
-// for the public calendar, homepage preview, and daycare-page preview.
+// This file is the single source of truth for the public calendar.
+// Daycare questions go to daycareAskPath. The Rover profile stays available
+// for boarding requests and reviews.
 //
 // Do not invent themes. Do not copy photos onto a week unless they are
 // verified Camp Clayton photos from that theme.
@@ -70,13 +72,16 @@ export const campClayton = {
   locationLine:
     "our Waco home, serving dog families across the area",
   dailyRate: daycareRate,
-  bookingUrl: cityConfig.rover.profileUrl,
-  hours: "Monday–Friday, 8 AM–6 PM",
-  hoursShort: "Monday–Friday · 8 AM–6 PM",
+  /** Where to ask about a camp day. Not the Rover daycare listing. */
+  bookingUrl: daycareAskPath,
+  /** Rover profile, labeled for boarding requests and reviews. */
+  roverProfileUrl: cityConfig.rover.profileUrl,
+  hours: daytimeCare.hours,
+  hoursShort: daytimeCare.hoursShort,
   heatNote:
     "Waco-area summers get hot. We schedule active play for cooler parts of the day, keep fresh water available, use shaded and air-conditioned rest areas, and watch every dog for signs of overheating.",
-  bookingNote: `Choose one day, several days or a regular weekday schedule. No full-week commitment is required. The day rate is ${daycareRate}, including holidays and peak dates. Rover confirms the price for your dates.`,
-  bookingRateLine: `${daycareRate} · Monday–Friday, 8 AM–6 PM`,
+  bookingNote: `Choose one day, several days, or a regular schedule. No full-week commitment is required. Camp Clayton is open ${daytimeCare.hours}. The day rate is ${daycareRate}, including holidays and peak dates.`,
+  bookingRateLine: `${daytimeCare.rate} · ${daytimeCare.hoursShort}`,
 } as const;
 
 /** Shown with any camp week that lists holiday portraits. */
