@@ -38,6 +38,33 @@ export const noindexRobots: Metadata["robots"] = {
   },
 };
 
+/**
+ * Unmatched URLs. Next.js also injects a bare `noindex` robots tag for 404s.
+ * This replaces the root layout's `index, follow` and homepage Open Graph URL
+ * so the 404 does not tell Google the missing path is the homepage.
+ * `follow` is left unset so the tag stays `noindex` only.
+ */
+export const notFoundPageMetadata: Metadata = {
+  title: { absolute: "Page not found | Keep Waco Wagging" },
+  description:
+    "That page is not on Keep Waco Wagging. Head home for dog-friendly places, boarding, and pet care in Waco.",
+  robots: { index: false },
+  openGraph: {
+    title: "Page not found | Keep Waco Wagging",
+    description:
+      "That page is not on Keep Waco Wagging. Head home for dog-friendly places, boarding, and pet care in Waco.",
+    siteName: cityConfig.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Page not found | Keep Waco Wagging",
+    description:
+      "That page is not on Keep Waco Wagging. Head home for dog-friendly places, boarding, and pet care in Waco.",
+  },
+};
+
 /** Canonical, Open Graph, and Twitter metadata for primary pages. */
 export function servicePageMetadata(
   path: string,
