@@ -526,10 +526,12 @@ const campClaytonThemes2026: DaycareTheme[] = [
     activities: [
       "Soft snowball fetch",
       "Winter photo booth",
+      "Blue and silver photo backdrop",
+      "Dog-safe plush dreidel spin and sniff treat game",
       "Frozen treat puzzles",
       "Cozy warm-up naps",
     ],
-    note: "Hanukkah begins at sundown on Friday, December 4.",
+    note: "Hanukkah begins at sundown on Friday, December 4, and runs through nightfall on Saturday, December 12. No real candles.",
   },
   {
     week: 28,
@@ -542,11 +544,13 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "A full week built for the photo your family group chat actually wants to see.",
     activities: [
       "Mini holiday portraits",
+      "Blue and silver photo backdrop",
+      "Dog-safe plush dreidel spin and sniff treat game",
       "Festive bandanas",
       "Paw-print keepsakes",
       "Calm pose-and-treat practice",
     ],
-    note: "Hanukkah continues through nightfall on Saturday, December 12.",
+    note: "Hanukkah continues through nightfall on Saturday, December 12. No real candles.",
   },
   {
     week: 29,
@@ -579,7 +583,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Nice-list certificates",
       "Holiday enrichment rotation",
     ],
-    note: "Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜 Camp is open Christmas Day.",
+    note: "Winter solstice is Monday, December 21. Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜 Camp is open Christmas Day.",
   },
   {
     week: 31,
@@ -592,11 +596,13 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "We close out the year with confidence games, calm celebration, and a fresh-start photo moment.",
     activities: [
       "Party-hat photo booth",
+      "Red, black and green portrait backdrop",
+      "Seven principles pup award",
       "Year-end pup awards",
       "Low-key sound confidence games",
       "Fresh-start enrichment stations",
     ],
-    note: "New Year's boarding runs December 31 to January 1. Holiday pricing is shown on Rover at booking. Camp is open New Year's Day. Celebration stays dog-friendly and low-noise, with no fireworks or loud noisemakers.",
+    note: "Kwanzaa runs December 26 through January 1. New Year's boarding runs December 31 to January 1. Holiday pricing is shown on Rover at booking. Camp is open New Year's Day. Celebration stays dog-friendly and low-noise, with no fireworks or loud noisemakers.",
   },
 ];
 

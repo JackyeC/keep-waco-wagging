@@ -89,7 +89,7 @@ function WeekCard({
   const showActivities =
     (featured || next || variant === "compact") && theme.activities.length > 0;
   const showPortraitNote = theme.activities.some((activity) =>
-    /portrait/i.test(activity),
+    /portrait|photo backdrop/i.test(activity),
   );
 
   return (

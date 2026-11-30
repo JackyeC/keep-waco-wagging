@@ -90,7 +90,7 @@ describe("2026 holiday boarding windows", () => {
     assert.ok(santa);
     assert.equal(
       santa.note,
-      "Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜 Camp is open Christmas Day.",
+      "Winter solstice is Monday, December 21. Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜 Camp is open Christmas Day.",
     );
     const newYearCamp = daycareThemes.find((theme) => theme.name === "New Year's Paw-ty Week");
     assert.ok(newYearCamp);
