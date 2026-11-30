@@ -5,6 +5,7 @@ import {
   canonicalUrl,
   indexFollowRobots,
   noindexRobots,
+  notFoundPageMetadata,
   servicePageMetadata,
 } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
@@ -30,6 +31,19 @@ describe("canonical URLs and robots", () => {
       assert.equal(noindexRobots.index, false);
       assert.equal(noindexRobots.follow, false);
     }
+  });
+
+  it("marks missing pages noindex only, without a homepage canonical or og:url", () => {
+    assert.equal(notFoundPageMetadata.robots && typeof notFoundPageMetadata.robots === "object", true);
+    if (notFoundPageMetadata.robots && typeof notFoundPageMetadata.robots === "object") {
+      assert.equal(notFoundPageMetadata.robots.index, false);
+      assert.equal("follow" in notFoundPageMetadata.robots, false);
+      assert.equal("googleBot" in notFoundPageMetadata.robots, false);
+    }
+    assert.equal(notFoundPageMetadata.alternates, undefined);
+    assert.equal(notFoundPageMetadata.openGraph?.url, undefined);
+    const description = notFoundPageMetadata.description ?? "";
+    assert.equal(description.includes("https://keepwacowagging.com"), false);
   });
 
   it("blocks admin, APIs, the brand book, sample Approved URLs, and the quote tool", () => {

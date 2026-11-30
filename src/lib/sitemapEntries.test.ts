@@ -34,6 +34,7 @@ describe("sitemap entries", () => {
       "/approved",
       "/new-dog-in-waco",
       "/dog-match",
+      "/pets",
     ]) {
       assert.equal(urls.includes(canonicalUrl(path)), true, path);
     }

@@ -6,11 +6,12 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { RoverReferralCta } from "@/components/RoverReferralCta";
 import { servicePageMetadata } from "@/lib/metadata";
+import { publicPageMeta } from "@/lib/publicPageMeta";
 
 export const metadata: Metadata = servicePageMetadata(
   "/dog-care",
-  "Dog Care in Waco | Boarding, Daycare, Training & Poop Scooping",
-  "Trusted Waco dog care from Keep Waco Wagging and Platinum Scoops — home-based boarding and daycare, lifestyle training, Camp Clayton themed doggie daycare, and weekly poop scooping across Waco and McLennan County.",
+  publicPageMeta.dogCare.title,
+  publicPageMeta.dogCare.description,
 );
 
 const services = [

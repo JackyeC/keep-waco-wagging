@@ -8,12 +8,13 @@ import {
   petCareProviderLine,
 } from "@/data/petCareLandings";
 import { servicePageMetadata } from "@/lib/metadata";
+import { publicPageMeta } from "@/lib/publicPageMeta";
 import { brandLanguage, cityConfig, ctas } from "@/lib/site";
 
 export const metadata: Metadata = servicePageMetadata(
   "/pet-care",
-  "Pet Care in Waco TX | Boarding, Daycare & More | Platinum Scoops",
-  "Home-based dog boarding, dog daycare, training, and more in Waco, TX. Pet care provided by Platinum Scoops. Choose boarding or daycare to see routines, rates, and how to request care on Rover.",
+  publicPageMeta.petCare.title,
+  publicPageMeta.petCare.description,
   designPhotos.svcBoard,
 );
 

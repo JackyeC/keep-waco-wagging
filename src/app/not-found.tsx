@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import { PawPrint } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { notFoundPageMetadata } from "@/lib/metadata";
 import { ctas } from "@/lib/site";
+
+export const metadata: Metadata = notFoundPageMetadata;
 
 export default function NotFound() {
   return (

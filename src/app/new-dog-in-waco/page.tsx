@@ -18,6 +18,7 @@ import {
 import { editorialFranchises } from "@/data/editorialFranchises";
 import { getPublishedWagWatch } from "@/data/wagWatch";
 import { servicePageMetadata } from "@/lib/metadata";
+import { publicPageMeta } from "@/lib/publicPageMeta";
 import { brandLanguage, ctas } from "@/lib/site";
 
 const description =
@@ -82,8 +83,8 @@ const starterGuides = [
 
 export const metadata: Metadata = servicePageMetadata(
   "/new-dog-in-waco",
-  "New Dog in Waco | A Starter Guide for Waco Dog Parents",
-  description,
+  publicPageMeta.newDog.title,
+  publicPageMeta.newDog.description,
 );
 
 export default function NewDogInWacoPage() {

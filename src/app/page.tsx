@@ -12,14 +12,14 @@ import { WagClubSignup } from "@/components/home/WagClubSignup";
 import { WagWatchPreview } from "@/components/home/WagWatchPreview";
 import { designPhotos } from "@/data/designPhotos";
 import { servicePageMetadata } from "@/lib/metadata";
-import { brandLanguage } from "@/lib/site";
+import { publicPageMeta } from "@/lib/publicPageMeta";
 
 export const revalidate = 600;
 
 export const metadata: Metadata = servicePageMetadata(
   "/",
-  "Keep Waco Wagging | Give Your Dog Their Best Waco Life",
-  `${brandLanguage.heroLine} ${brandLanguage.communityLine} Dog-friendly Waco guides, Wag Watch, weekend ideas, and trusted local dog care.`,
+  publicPageMeta.home.title,
+  publicPageMeta.home.description,
   designPhotos.homeHero,
 );
 

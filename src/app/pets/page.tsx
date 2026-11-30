@@ -11,11 +11,12 @@ import { SitePhoto } from "@/components/SitePhoto";
 import { getPetOfTheWeek, getShilohPhotos, getUploadedPets, getWallPets } from "@/data/pets";
 import { sitePhotos } from "@/data/sitePhotos";
 import { servicePageMetadata } from "@/lib/metadata";
+import { publicPageMeta } from "@/lib/publicPageMeta";
 
 export const metadata: Metadata = servicePageMetadata(
   "/pets",
-  "Waco Pets — The Wagging Wall",
-  "Meet Shiloh, Keep Waco Wagging's Pet of the Week, plus Stella, Diesel, Freddie, and a Wag Club friend. Submit your own dog for the Wagging Wall — we only feature community dogs with owner permission.",
+  publicPageMeta.pets.title,
+  publicPageMeta.pets.description,
 );
 
 export default function PetsPage() {

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { permanentRedirects } from "./src/lib/redirects";
 
 const nextConfig: NextConfig = {
   // Pin the workspace root to this project (a stray lockfile in the home
@@ -13,28 +14,7 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return [
-      {
-        source: "/cool-dog-owner",
-        destination: "/wagclub",
-        permanent: true,
-      },
-      {
-        source: "/cool-dog-owner-club",
-        destination: "/wagclub",
-        permanent: true,
-      },
-      {
-        source: "/the-cool-dog-owner-club",
-        destination: "/wagclub",
-        permanent: true,
-      },
-      {
-        source: "/waco-wag-club",
-        destination: "/wagclub",
-        permanent: true,
-      },
-    ];
+    return permanentRedirects;
   },
 };
 
