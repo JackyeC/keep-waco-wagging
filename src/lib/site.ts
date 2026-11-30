@@ -73,6 +73,10 @@ export const cityConfig = {
     "things to do with your dog in Waco",
     "dog boarding Waco TX",
     "dog daycare Waco TX",
+    "Camp Clayton",
+    "Camp Clayton Waco",
+    "themed dog daycare in Waco",
+    "dog daycare camp Waco",
     "Waco dog boarding",
     "Waco dog daycare",
     "dog trainer Waco",
@@ -189,14 +193,31 @@ export type NavLink = {
   external?: boolean;
 };
 
+export type PrimaryNavItem = NavLink & { isServices?: boolean };
+
+/**
+ * Header links, desktop and mobile. Camp Clayton is first so themed daycare
+ * is visible without opening the Dog Care menu.
+ */
+export const primaryNav: PrimaryNavItem[] = [
+  { label: "Camp Clayton", href: "/camp-waco" },
+  { label: "Dog Care", href: "/dog-care", isServices: true },
+  { label: "Dog-Friendly Waco", href: "/dog-friendly-waco" },
+  { label: "Dog Match", href: "/dog-match" },
+  { label: "Wag Watch", href: "/wag-watch" },
+  { label: "Weekend", href: "/weekend" },
+  { label: "Shop", href: "/shop" },
+  { label: "Wag Club", href: "/#wag-club" },
+];
+
 /** Dedicated service landing pages — homepage teasers, footer, and /book hub. */
 export const servicesNav: NavLink[] = [
+  { label: "Camp Clayton", href: "/camp-waco" },
   { label: "Poop Scooping", href: "/platinum-scoops" },
   { label: "Dog Boarding", href: "/dog-boarding-waco-tx" },
   { label: "Dog Daycare", href: "/dog-daycare-waco-tx" },
   { label: "Lifestyle Training", href: "/training" },
   { label: "Dog of Honor Wedding Pet Care", href: "/pet-care/weddings-events" },
-  { label: "Camp Clayton", href: "/camp-waco" },
 ];
 
 // Primary nav — dog-parent jobs first (GO / CARE / KNOW / BELONG / SHOP).

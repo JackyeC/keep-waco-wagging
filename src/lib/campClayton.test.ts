@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   campClayton,
@@ -15,6 +16,7 @@ import {
 import {
   campClaytonHeroPhoto,
   campClaytonLifePhotos,
+  christmasInJulyArchive,
 } from "@/data/summerDaycarePhotos";
 import { cityConfig } from "@/lib/site";
 import { getServicePage } from "@/data/servicePages";
@@ -297,6 +299,46 @@ describe("Camp Clayton booking and photos", () => {
     );
   });
 
+  it("shows the picked Christmas in July photos as one archive group", () => {
+    const photos = christmasInJulyArchive.photos;
+    assert.equal(christmasInJulyArchive.title, "Christmas in July");
+    assert.equal(photos.length, 5);
+    assert.equal(
+      photos[0]?.src,
+      "/pictures/camp-clayton/christmas/christmas-in-july-fireplace-1.webp",
+    );
+    assert.deepEqual(
+      photos.map((photo) => photo.label),
+      [
+        "Christmas in July (July 2026)",
+        "Christmas in July (July 2026)",
+        "Christmas in July (July 2026)",
+        "Christmas in July (July 2026)",
+        "Christmas 2025",
+      ],
+    );
+    assert.deepEqual(
+      photos.map((photo) => photo.alt),
+      [
+        "Smiling black and tan dog in a red holiday bandana sitting in front of a Christmas fireplace backdrop and decorated tree during Christmas in July at Camp Clayton",
+        "Fluffy merle dog with one blue eye wearing a green Santa print bandana, posing in front of holiday stockings and a Christmas tree",
+        "Small terrier with big upright ears wearing red plaid holiday pajamas in front of a Christmas fireplace backdrop",
+        "Small black dog in a red Ho Ho Santa bandana sitting on a cozy bed with holiday rope toys in front of a fireplace backdrop",
+        "Brindle and white puppy in a snowman costume with a carrot nose and top hat, carrying a candy cane chew",
+      ],
+    );
+    for (const photo of photos) {
+      assert.equal(existsSync(`public${photo.src}`), true, photo.src);
+      assert.equal(photo.label.toLowerCase().includes("sold out"), false);
+      assert.equal(photo.alt.toLowerCase().includes("sold out"), false);
+      assert.equal(photo.label.toLowerCase().includes("overnight"), false);
+      assert.equal(photo.alt.toLowerCase().includes("overnight"), false);
+    }
+    const july = themeByWeek(6);
+    assert.equal(july.name, "Christmas in July");
+    assert.equal(july.photos?.some((photo) => photo.src.includes("snowman")) ?? false, false);
+  });
+
   it("uses Camp Clayton as the brand name on the camp page", () => {
     const page = getServicePage("summer-daycare");
     assert.equal(page.hero.title, "Camp Clayton");
@@ -306,5 +348,9 @@ describe("Camp Clayton booking and photos", () => {
     assert.equal(page.seo.title.includes("Camp Waco"), false);
     assert.equal(page.seo.description.includes("China Spring"), false);
     assert.equal(page.seo.description.includes("in Waco"), true);
+    assert.match(
+      page.seo.description,
+      /open every day 8 AM–6 PM, including Christmas and New Year's/,
+    );
   });
 });

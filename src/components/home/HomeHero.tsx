@@ -38,16 +38,22 @@ export function HomeHero() {
             {brandLanguage.heroLine.replace(/\.$/, "")}
           </h1>
           <p className="mt-4 max-w-md text-[15px] font-light leading-relaxed text-cream/90">
-            Boarding, daycare, training and poop scooping from Jackye and Todd,
-            plus an honest local guide to where your dog is welcome in Waco
-            and when they&apos;d be happier at home.
+            Camp Clayton themed dog daycare in Waco, plus boarding, training,
+            and poop scooping from Jackye and Todd, and an honest guide for
+            when they&apos;d rather stay home.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href={ctas.bookService.href}
               className="btn-pill bg-cream px-8 py-3.5 text-bark hover:bg-soft-cream"
             >
               Book dog care
+            </Link>
+            <Link
+              href="/camp-waco"
+              className="btn-pill border border-cream/80 px-8 py-3.5 text-cream hover:bg-cream hover:text-bark"
+            >
+              Camp Clayton
             </Link>
             <Link
               href={ctas.exploreDirectory.href}
