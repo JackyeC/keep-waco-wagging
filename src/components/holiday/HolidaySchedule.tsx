@@ -118,8 +118,8 @@ export function HolidaySchedule({
           <span className="font-script font-normal text-rose">our Waco home</span>
         </h2>
         <p className="dek mx-auto mt-3 max-w-2xl text-[15px]">
-          {holidayScheduleLead} Direct boarding is {holidayCare.directNightly}.
-          Holiday nights add {holidayCare.holidayNightAddOn}.
+          {holidayScheduleLead} Boarding is {holidayCare.publicNightly}.{" "}
+          {holidayCare.holidayPricingNote}
         </p>
       </div>
 

@@ -8,8 +8,8 @@ import { getWacoTodayISO } from "@/data/summerDaycare";
  */
 
 export const holidayCare = {
-  directNightly: "$40 a night",
-  holidayNightAddOn: "+$10 a night",
+  publicNightly: "$50 per night, fees included",
+  holidayPricingNote: "Holiday pricing is shown on Rover at booking.",
   daycareRate: "$35 per dog per day",
   daycareHours: "Monday through Friday, 8 AM to 6 PM",
   meetAndGreet: "A meet and greet is required before a first stay.",
@@ -85,7 +85,7 @@ export const holidayWindows: readonly HolidayWindow[] = [
     startsOn: "2026-12-31",
     endsOn: "2027-01-01",
     summary:
-      "New Year's boarding runs December 31 to January 1. Holiday nights add $10 a night. We keep the house calm: no fireworks and no loud noisemakers.",
+      "New Year's boarding runs December 31 to January 1. Holiday pricing is shown on Rover at booking. We keep the house calm: no fireworks and no loud noisemakers.",
     artwork: {
       src: "/pictures/holiday/new-year-illustration.webp",
       alt: "Illustration of a painted dog asleep on a sage sofa with rosemary and a gold ribbon, not a photograph of a client dog.",

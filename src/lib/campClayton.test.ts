@@ -197,6 +197,56 @@ describe("Camp Clayton calendar integrity", () => {
   });
 });
 
+describe("December camp weeks", () => {
+  it("keeps the themes and adds Hanukkah, Kwanzaa, and the winter solstice", () => {
+    const winter = themeByWeek(27);
+    const cards = themeByWeek(28);
+    const grinch = themeByWeek(29);
+    const santa = themeByWeek(30);
+    const pawty = themeByWeek(31);
+    const hanukkahActivities = [
+      "Blue and silver photo backdrop",
+      "Dog-safe plush dreidel spin and sniff treat game",
+    ];
+
+    assert.equal(winter.name, "Winter Wonderland Week");
+    assert.equal(cards.name, "Christmas Card Week");
+    assert.equal(grinch.name, "Grinchmas Week");
+    assert.equal(santa.name, "Santa Paws Week");
+    assert.equal(pawty.name, "New Year's Paw-ty Week");
+
+    assert.ok(winter.activities.includes("Soft snowball fetch"));
+    assert.ok(cards.activities.includes("Mini holiday portraits"));
+    assert.ok(grinch.activities.includes("Find-the-heart sniff game"));
+    assert.ok(santa.activities.includes("Santa Paws portraits"));
+    assert.ok(pawty.activities.includes("Party-hat photo booth"));
+
+    for (const activity of hanukkahActivities) {
+      assert.ok(winter.activities.includes(activity));
+      assert.ok(cards.activities.includes(activity));
+    }
+    assert.match(
+      winter.note ?? "",
+      /Hanukkah begins at sundown on Friday, December 4/,
+    );
+    assert.match(winter.note ?? "", /nightfall on Saturday, December 12/);
+    assert.match(winter.note ?? "", /No real candles/);
+    assert.match(
+      cards.note ?? "",
+      /Hanukkah continues through nightfall on Saturday, December 12/,
+    );
+    assert.match(cards.note ?? "", /No real candles/);
+    assert.match(santa.note ?? "", /Winter solstice is Monday, December 21/);
+    assert.match(pawty.note ?? "", /Kwanzaa runs December 26 through January 1/);
+    assert.ok(pawty.activities.includes("Red, black and green portrait backdrop"));
+    assert.ok(pawty.activities.includes("Seven principles pup award"));
+
+    for (const body of [winter.note, cards.note, santa.note, pawty.note, ...hanukkahActivities]) {
+      assert.equal((body ?? "").includes("\u2014"), false, body);
+    }
+  });
+});
+
 describe("Camp Clayton booking and photos", () => {
   it("keeps Rover as the only Camp Clayton booking destination", () => {
     const page = getServicePage("summer-daycare");

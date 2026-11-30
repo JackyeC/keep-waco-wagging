@@ -1,5 +1,5 @@
 import { cityConfig } from "@/lib/site";
-import { getRoverDaycareStandardRate, roverPrices } from "@/data/rover";
+import { getRoverDaycareStandardRate } from "@/data/rover";
 import { campClaytonThemePhotos } from "@/data/summerDaycarePhotos";
 
 // Camp Clayton themed daycare calendar for Keep Waco Wagging.
@@ -75,9 +75,13 @@ export const campClayton = {
   hoursShort: "Monday–Friday · 8 AM–6 PM",
   heatNote:
     "Waco-area summers get hot. We schedule active play for cooler parts of the day, keep fresh water available, use shaded and air-conditioned rest areas, and watch every dog for signs of overheating.",
-  bookingNote: `Choose one day, several days or a regular weekday schedule. No full-week commitment is required. Holidays and peak dates are ${roverPrices.daycare.holiday}. Rover confirms the price for your dates.`,
+  bookingNote: `Choose one day, several days or a regular weekday schedule. No full-week commitment is required. The day rate is ${daycareRate}, including holidays and peak dates. Rover confirms the price for your dates.`,
   bookingRateLine: `${daycareRate} · Monday–Friday, 8 AM–6 PM`,
 } as const;
+
+/** Shown with any camp week that lists holiday portraits. */
+export const holidayPortraitRateNote =
+  "Holiday portraits are included in the day rate. There is no separate photo day or extra charge.";
 
 /** Legacy aliases — public name is Camp Clayton. Route remains /camp-waco. */
 export const campWaco = campClayton;
@@ -522,10 +526,12 @@ const campClaytonThemes2026: DaycareTheme[] = [
     activities: [
       "Soft snowball fetch",
       "Winter photo booth",
+      "Blue and silver photo backdrop",
+      "Dog-safe plush dreidel spin and sniff treat game",
       "Frozen treat puzzles",
       "Cozy warm-up naps",
     ],
-    note: "Hanukkah begins at sundown on Friday, December 4.",
+    note: "Hanukkah begins at sundown on Friday, December 4, and runs through nightfall on Saturday, December 12. No real candles.",
   },
   {
     week: 28,
@@ -538,11 +544,13 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "A full week built for the photo your family group chat actually wants to see.",
     activities: [
       "Mini holiday portraits",
+      "Blue and silver photo backdrop",
+      "Dog-safe plush dreidel spin and sniff treat game",
       "Festive bandanas",
       "Paw-print keepsakes",
       "Calm pose-and-treat practice",
     ],
-    note: "Hanukkah continues through nightfall on Saturday, December 12.",
+    note: "Hanukkah continues through nightfall on Saturday, December 12. No real candles.",
   },
   {
     week: 29,
@@ -575,7 +583,7 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "Nice-list certificates",
       "Holiday enrichment rotation",
     ],
-    note: "Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜",
+    note: "Winter solstice is Monday, December 21. Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜 Camp is open Christmas Day.",
   },
   {
     week: 31,
@@ -588,11 +596,13 @@ const campClaytonThemes2026: DaycareTheme[] = [
       "We close out the year with confidence games, calm celebration, and a fresh-start photo moment.",
     activities: [
       "Party-hat photo booth",
+      "Red, black and green portrait backdrop",
+      "Seven principles pup award",
       "Year-end pup awards",
       "Low-key sound confidence games",
       "Fresh-start enrichment stations",
     ],
-    note: "New Year's boarding runs December 31 to January 1. Holiday nights add $10 a night. Celebration stays dog-friendly and low-noise, with no fireworks or loud noisemakers.",
+    note: "Kwanzaa runs December 26 through January 1. New Year's boarding runs December 31 to January 1. Holiday pricing is shown on Rover at booking. Camp is open New Year's Day. Celebration stays dog-friendly and low-noise, with no fireworks or loud noisemakers.",
   },
 ];
 

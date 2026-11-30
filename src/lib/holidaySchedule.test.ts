@@ -10,7 +10,8 @@ import {
   photoPlaceholders,
   stayReportClosings,
 } from "@/data/holidaySchedule";
-import { daycareThemes, getDaycareWeekStatus } from "@/data/summerDaycare";
+import { campClayton, daycareThemes, getDaycareWeekStatus, holidayPortraitRateNote } from "@/data/summerDaycare";
+import { roverPrices, roverPublicStartingRates } from "@/data/rover";
 import { cityConfig } from "@/lib/site";
 
 function chicagoNoon(isoDate: string): Date {
@@ -57,9 +58,17 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(getHolidayStatus(byId["new-years"], chicagoNoon("2027-01-02")), "done");
   });
 
-  it("states the direct holiday rate, daycare hours, and who books where", () => {
-    assert.equal(holidayCare.directNightly, "$40 a night");
-    assert.equal(holidayCare.holidayNightAddOn, "+$10 a night");
+  it("states the Rover boarding total, daycare hours, and who books where", () => {
+    assert.equal(holidayCare.publicNightly, "$50 per night, fees included");
+    assert.equal(
+      holidayCare.holidayPricingNote,
+      "Holiday pricing is shown on Rover at booking.",
+    );
+    assert.equal(roverPublicStartingRates.boarding, "From $50 per night on Rover, fees included");
+    assert.equal(roverPrices.boarding.standard, "$50 per night");
+    assert.equal("holiday" in roverPrices.boarding, false);
+    assert.equal("holiday" in roverPrices.daycare, false);
+    assert.equal(roverPrices.daycare.standard, "$35 per day");
     assert.equal(holidayCare.daycareRate, "$35 per dog per day");
     assert.match(holidayCare.daycareHours, /Monday through Friday, 8 AM to 6 PM/);
     assert.match(holidayCare.meetAndGreet, /meet and greet is required/);
@@ -81,8 +90,18 @@ describe("2026 holiday boarding windows", () => {
     assert.ok(santa);
     assert.equal(
       santa.note,
-      "Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜",
+      "Winter solstice is Monday, December 21. Christmas boarding is filling up for December 23 through 27. Ask about camp days! 💜 Camp is open Christmas Day.",
     );
+    const newYearCamp = daycareThemes.find((theme) => theme.name === "New Year's Paw-ty Week");
+    assert.ok(newYearCamp);
+    assert.match(newYearCamp.note ?? "", /Camp is open New Year's Day/);
+    assert.equal((newYearCamp.note ?? "").includes("$10"), false);
+    assert.match(campClayton.bookingNote, /\$35 per day, including holidays and peak dates/);
+    assert.equal(campClayton.bookingNote.includes("$45"), false);
+    assert.match(holidayPortraitRateNote, /included in the day rate/);
+    assert.equal(holidayPortraitRateNote.includes("\u2014"), false);
+    assert.equal(byId["new-years"].summary.includes("$10"), false);
+    assert.match(byId["new-years"].summary, /Holiday pricing is shown on Rover at booking/);
     for (const body of [holidayScheduleLead, byId.christmas.summary, santa.note ?? "", stayReportClosings.christmas]) {
       assert.equal(body.toLowerCase().includes("filling up"), true, body);
       assert.equal(body.toLowerCase().includes("booked"), false, body);
