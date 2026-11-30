@@ -14,7 +14,8 @@ import { designPhotos } from "@/data/designPhotos";
 import { servicePageMetadata } from "@/lib/metadata";
 import { publicPageMeta } from "@/lib/publicPageMeta";
 
-export const revalidate = 600;
+export const revalidate = 60;
+export const maxDuration = 30;
 
 export const metadata: Metadata = servicePageMetadata(
   "/",
