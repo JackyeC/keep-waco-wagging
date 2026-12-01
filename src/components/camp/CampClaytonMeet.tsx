@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cityConfig } from "@/lib/site";
+import { ctas } from "@/lib/site";
 
 export function CampClaytonMeet() {
   return (
@@ -25,14 +25,12 @@ export function CampClaytonMeet() {
           <Link href="/camp-waco" className="btn-pill btn-sage px-7 py-3.5">
             Explore Camp Clayton
           </Link>
-          <a
-            href={cityConfig.rover.profileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href={ctas.askAboutDaycare.href}
             className="btn-pill btn-rose-outline px-7 py-3.5"
           >
-            Book Daycare on Rover
-          </a>
+            {ctas.askAboutDaycare.label}
+          </Link>
         </div>
       </div>
     </section>

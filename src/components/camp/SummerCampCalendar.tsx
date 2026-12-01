@@ -11,7 +11,7 @@ import {
   type DaycareTheme,
 } from "@/data/summerDaycare";
 import { getThemeGallery } from "@/data/summerDaycarePhotos";
-import { cityConfig } from "@/lib/site";
+import { ctas } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type SummerCampCalendarProps = {
@@ -21,21 +21,26 @@ type SummerCampCalendarProps = {
   className?: string;
 };
 
-function RoverBookButton({
-  className,
-  label = "Book a Day on Rover",
-}: {
-  className?: string;
-  label?: string;
-}) {
+function AskDaycareButton({ className }: { className?: string }) {
   return (
-    <a
-      href={cityConfig.rover.profileUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      href={ctas.askAboutDaycare.href}
       className={cn("btn-pill btn-sage px-6 py-3", className)}
     >
-      {label}
+      {ctas.askAboutDaycare.label}
+    </Link>
+  );
+}
+
+function RoverProfileLink() {
+  return (
+    <a
+      href={campClayton.roverProfileUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-[12.5px] font-medium text-wag-sage underline decoration-border underline-offset-4 hover:text-rose-deep"
+    >
+      Rover profile for boarding and reviews
     </a>
   );
 }
@@ -158,8 +163,9 @@ function WeekCard({
           </p>
         ) : null}
         {showBooking && (
-          <div className="mt-4">
-            <RoverBookButton className={compact ? "px-5 py-2.5 text-[12px]" : undefined} />
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <AskDaycareButton className={compact ? "px-5 py-2.5 text-[12px]" : undefined} />
+            <RoverProfileLink />
           </div>
         )}
       </div>
@@ -366,8 +372,9 @@ export function SummerCampCalendar({
         )}
       >
         <CampClaytonBookingNote className="border-0 bg-transparent p-0" />
-        <div className="mt-4 flex flex-wrap gap-3">
-          <RoverBookButton />
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <AskDaycareButton />
+          <RoverProfileLink />
           {!compact && (
             <Link href="/book" className="btn-pill btn-rose-outline px-6 py-3">
               All booking options

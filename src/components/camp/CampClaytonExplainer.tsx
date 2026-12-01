@@ -1,5 +1,8 @@
+import Link from "next/link";
 import { CampClaytonBookingNote } from "@/components/camp/CampClaytonBookingNote";
-import { cityConfig } from "@/lib/site";
+import { daycareBringItems, daytimeCare } from "@/data/careVisit";
+import { campClayton } from "@/data/summerDaycare";
+import { ctas } from "@/lib/site";
 
 export function CampClaytonExplainer() {
   return (
@@ -17,17 +20,35 @@ export function CampClaytonExplainer() {
         </p>
         <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
           We adjust play, enrichment and rest to each dog. Not every dog has to
-          enjoy every activity—and no dog is forced to participate.
+          enjoy every activity, and no dog is forced to participate.
         </p>
+        <p className="mt-3 text-[15px] leading-relaxed text-body-muted">
+          {daytimeCare.handoff} {daytimeCare.dropOff}
+        </p>
+        <p className="mt-4 font-display text-[18px] font-semibold text-serif-ink">
+          What to bring
+        </p>
+        <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {daycareBringItems.map((item) => (
+            <li key={item} className="text-[14px] leading-relaxed text-body-muted">
+              · {item}
+            </li>
+          ))}
+        </ul>
         <CampClaytonBookingNote className="mt-6" />
-        <a
-          href={cityConfig.rover.profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-pill btn-sage mt-4 inline-flex px-6 py-3"
-        >
-          Book a Day on Rover
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Link href={ctas.askAboutDaycare.href} className="btn-pill btn-sage inline-flex px-6 py-3">
+            {ctas.askAboutDaycare.label}
+          </Link>
+          <a
+            href={campClayton.roverProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[13px] font-medium text-wag-sage underline decoration-border underline-offset-4 hover:text-rose-deep"
+          >
+            Rover profile for boarding and reviews
+          </a>
+        </div>
       </div>
     </section>
   );

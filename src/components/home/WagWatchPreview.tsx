@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Bell } from "lucide-react";
 import { WagWatchCard } from "@/components/wagwatch/WagWatchCard";
 import { getPublishedWagWatch } from "@/data/wagWatch";
 
 /** Homepage preview of the newest Wag Watch items. Empty-safe (drafts hidden). */
 export function WagWatchPreview() {
   const items = getPublishedWagWatch().slice(0, 3);
+  if (items.length === 0) return null;
 
   return (
     <section className="bg-soft-cream">
@@ -28,29 +28,11 @@ export function WagWatchPreview() {
           </Link>
         </div>
 
-        {items.length > 0 ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <WagWatchCard key={item.id} item={item} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-8 flex flex-col items-start gap-4 rounded-[20px] border border-border bg-cream p-8 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage-100 text-wag-sage">
-                <Bell className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <p className="max-w-xl text-[15px] leading-relaxed text-body-muted">
-                The first Wag Watch briefs are on the way — local alerts,
-                program news, recalls, and new dog-friendly spots. Join the Wag
-                Club and we&rsquo;ll send the important ones to your inbox.
-              </p>
-            </div>
-            <Link href="/#wag-club" className="btn-pill btn-sage shrink-0 px-7 py-3">
-              Join the Wag Club
-            </Link>
-          </div>
-        )}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => (
+            <WagWatchCard key={item.id} item={item} />
+          ))}
+        </div>
       </div>
     </section>
   );
