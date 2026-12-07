@@ -1,4 +1,5 @@
 import { cityConfig } from "@/lib/site";
+import { daytimeCare } from "@/data/careVisit";
 import { getWacoTodayISO } from "@/data/summerDaycare";
 
 /**
@@ -10,8 +11,8 @@ import { getWacoTodayISO } from "@/data/summerDaycare";
 export const holidayCare = {
   publicNightly: "$50 per night, fees included",
   holidayPricingNote: "Holiday pricing is shown on Rover at booking.",
-  daycareRate: "$35 per dog per day",
-  daycareHours: "Monday through Friday, 8 AM to 6 PM",
+  daycareRate: daytimeCare.rate,
+  daycareHours: daytimeCare.hours,
   meetAndGreet: "A meet and greet is required before a first stay.",
   existingClients: "Existing clients book directly.",
   newCustomers: "New customers book through Rover.",
@@ -58,7 +59,7 @@ export const holidayWindows: readonly HolidayWindow[] = [
     startsOn: "2026-12-04",
     endsOn: "2026-12-12",
     summary:
-      "If you are traveling for Hanukkah, we would love to have your dog. Book the nights you need. Weekday daycare still runs Monday through Friday.",
+      "If you are traveling for Hanukkah, we would love to have your dog. Book the nights you need. Camp Clayton is open every day, including weekends, from 8 AM to 6 PM.",
     artwork: {
       src: "/pictures/holiday/hanukkah-illustration.webp",
       alt: "Illustration of a painted dog resting beside nine Hanukkah candles, not a photograph of a client dog.",
