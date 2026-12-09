@@ -280,6 +280,45 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     sourceLabel: "Pet Circle",
     lastVerified: "2026-11-29",
   },
+  {
+    id: "pet-circle-petco-adoption-dec-19-2026",
+    title: "Petco Adoption Event",
+    start: "2026-12-19T14:00:00-06:00",
+    end: "2026-12-19T17:00:00-06:00",
+    dateLabel: "Saturday, December 19",
+    timeLabel: "2–5 PM",
+    venue: "Petco, Central Texas Marketplace",
+    address: "2404 W. Loop 340, Waco, TX",
+    category: "Adoption event / rescue",
+    dogPolicy:
+      "Adoptable shelter dogs will be onsite. This listing does not say whether to bring your own dog.",
+    cost: "Adoptions are half price, $12.",
+    whyShare:
+      "A Saturday afternoon to meet adoptable Pet Circle shelter dogs at Petco, with adoptions half price at $12.",
+    sourceUrl: "https://www.petcirclewaco.org/Events/Petco-Adoption-Event",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-12-09",
+  },
+  {
+    id: "pet-circle-microchip-vaccination-dec-20-2026",
+    title: "Microchip & Vaccination Event",
+    start: "2026-12-20T10:00:00-06:00",
+    end: "2026-12-20T12:00:00-06:00",
+    dateLabel: "Sunday, December 20",
+    timeLabel: "10 AM–12 PM",
+    venue: "Pet Circle Regional Animal Center",
+    address: "2032 Circle Road, Waco, TX",
+    category: "Pet microchip and vaccine clinic",
+    dogPolicy:
+      "All dogs must be on leashes, and all cats must be in carriers.",
+    cost:
+      "Free microchips for Waco and McLennan County residents, while supplies last. Bring proof of residence.",
+    whyShare:
+      "A Sunday morning clinic where Waco and McLennan County pet owners can bring their dogs for a microchip and vaccines.",
+    sourceUrl: "https://www.petcirclewaco.org/Events/Microchip",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-12-09",
+  },
 ];
 
 export function getUpcomingEvents(now: Date = new Date()): DogFriendlyEvent[] {
