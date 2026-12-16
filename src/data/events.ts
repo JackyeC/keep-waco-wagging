@@ -236,7 +236,7 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     cost: "All adoptions $12.",
     whyShare:
       "Weekend adoption fees are $12 through December 27, which makes this a good stretch of Saturdays and Sundays to meet the dogs and cats waiting at Waco's shelter.",
-    sourceUrl: "https://www.petcirclewaco.org/Events/Weekends",
+    sourceUrl: "https://www.petcirclewaco.org/Events",
     sourceLabel: "Pet Circle",
     lastVerified: "2026-11-29",
   },
@@ -279,6 +279,63 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     sourceUrl: "https://www.petcirclewaco.org/Events/Farmers-Market",
     sourceLabel: "Pet Circle",
     lastVerified: "2026-11-29",
+  },
+  {
+    id: "pet-circle-petco-adoption-dec-19-2026",
+    title: "Petco Adoption Event",
+    start: "2026-12-19T14:00:00-06:00",
+    end: "2026-12-19T17:00:00-06:00",
+    dateLabel: "Saturday, December 19",
+    timeLabel: "2–5 PM",
+    venue: "Petco, Central Texas Marketplace",
+    address: "2404 W. Loop 340, Waco, TX",
+    category: "Adoption event / rescue",
+    dogPolicy:
+      "Adoptable shelter dogs will be onsite. This listing does not say whether to bring your own dog.",
+    cost: "Adoptions are half price, $12.",
+    whyShare:
+      "A Saturday afternoon to meet adoptable Pet Circle shelter dogs at Petco, with adoptions half price at $12.",
+    sourceUrl: "https://www.petcirclewaco.org/Events",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-12-16",
+  },
+  {
+    id: "pet-circle-microchip-vaccination-dec-20-2026",
+    title: "Microchip & Vaccination Event",
+    start: "2026-12-20T10:00:00-06:00",
+    end: "2026-12-20T12:00:00-06:00",
+    dateLabel: "Sunday, December 20",
+    timeLabel: "10 AM–12 PM",
+    venue: "Pet Circle Regional Animal Center",
+    address: "2032 Circle Road, Waco, TX",
+    category: "Pet microchip and vaccine clinic",
+    dogPolicy:
+      "Bring your dog: Pet Circle offers free microchips, free rabies shots for pets already spayed or neutered, and free DAPP shots for pets of City of Waco residents. Rabies shots are $10 if the pet is not spayed or neutered, or lives outside city limits.",
+    cost: "Free microchips for City of Waco residents' pets.",
+    whyShare:
+      "A Sunday morning clinic where City of Waco pet owners can bring their dogs for a free microchip and vaccines.",
+    sourceUrl: "https://www.petcirclewaco.org/Events",
+    sourceLabel: "Pet Circle",
+    lastVerified: "2026-12-16",
+  },
+  {
+    id: "doggie-day-will-dash-for-daisies-jan-10-2027",
+    title: "Doggie Day at The Will – Dash for the Daisies",
+    start: "2027-01-10T12:00:00-06:00",
+    end: "2027-01-10T20:00:00-06:00",
+    dateLabel: "Sunday, January 10",
+    timeLabel: "Doggie fun all day · Dachshund Derby races begin 5:30 PM",
+    venue: "The Will",
+    address: "5984 N. State Hwy 6, Waco, TX",
+    category: "Dog-specific event / dachshund derby",
+    dogPolicy:
+      "Bring your four-legged friends. Puppy pools, treats, and dog activities run all day, and only dachshunds race.",
+    cost: "Free microchipping by Bosque Animal Rescue Kennels; donations encouraged.",
+    whyShare:
+      "The monthly Dash for the Daisies Dachshund Derby and Doggie Day returns, with puppy pools and activities for all dogs and free microchipping from Bosque Animal Rescue Kennels.",
+    sourceUrl: "https://destinationwaco.org/event/doggie-day-at-the-will-dash-for-daisies/",
+    sourceLabel: "Destination Waco",
+    lastVerified: "2026-12-16",
   },
 ];
 

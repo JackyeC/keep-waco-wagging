@@ -79,7 +79,7 @@ describe("2026 holiday boarding windows", () => {
   it("says Christmas boarding is filling up and points people to camp days", () => {
     assert.equal(
       holidayScheduleLead,
-      "Thanksgiving is wrapped, and Christmas boarding is filling up. Hanukkah and New Year's are the boarding windows still ahead. If you need care over Christmas, ask about camp days.",
+      "Thanksgiving and Hanukkah are wrapped, and Christmas boarding is filling up. New Year's is the boarding window still ahead. If you need care over Christmas, ask about camp days.",
     );
     assert.equal(
       byId.christmas.summary,
