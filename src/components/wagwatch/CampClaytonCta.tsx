@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { ctas } from "@/lib/site";
 
 /**
  * Standing conversion block for Wag Watch.
@@ -10,7 +11,7 @@ import { Button } from "@/components/ui/Button";
  * per-item wiring required. Pass `note` to tie it to the update above it.
  */
 const DEFAULT_NOTE =
-  "Camp Clayton is themed doggie daycare by Keep Waco Wagging — small-group supervised play, weekly enrichment, and real rest. A new theme every week, right here in Waco.";
+  "Camp Clayton is themed doggie daycare by Keep Waco Wagging: small-group supervised play, weekly enrichment, and real rest. A new theme every week, right here in Waco.";
 
 export function CampClaytonCta({
   note,
@@ -35,10 +36,10 @@ export function CampClaytonCta({
           See Camp Clayton
         </Button>
         <Link
-          href="/book"
+          href={ctas.askAboutDaycare.href}
           className="text-[14px] font-medium text-rose-deep underline underline-offset-4 hover:text-wag-sage"
         >
-          Book a day &rarr;
+          Ask about daycare
         </Link>
       </div>
     </aside>

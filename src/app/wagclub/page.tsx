@@ -11,7 +11,7 @@ import { WagClubLink } from "@/components/wagclub/WagClubLink";
 import { WagClubSignup } from "@/components/home/WagClubSignup";
 import { RoverReferralCta } from "@/components/RoverReferralCta";
 import { servicePageMetadata } from "@/lib/metadata";
-import { cityConfig, getLiveSocialLinks } from "@/lib/site";
+import { cityConfig, ctas, getLiveSocialLinks } from "@/lib/site";
 
 /**
  * Single source of truth for every destination this landing page links to.
@@ -20,7 +20,7 @@ import { cityConfig, getLiveSocialLinks } from "@/lib/site";
  */
 const links = {
   // Primary conversion targets
-  bookDaycare: cityConfig.rover.profileUrl,
+  bookDaycare: ctas.askAboutDaycare.href,
   seeDaycare: "/dog-daycare-waco-tx",
   dayCamp: "/camp-waco",
   shop: "/shop",
@@ -61,7 +61,7 @@ const primaryCards = [
       "Camp Clayton themes",
       "Local Waco care",
     ],
-    cta: { label: "Book Daycare on Rover", href: links.bookDaycare, event: "wagclub_book_daycare_click" as const },
+    cta: { label: "Ask about daycare", href: links.bookDaycare, event: "wagclub_book_daycare_click" as const },
   },
   {
     icon: ShoppingBag,
@@ -167,7 +167,7 @@ export default function WagClubPage() {
               event="wagclub_book_daycare_click"
               className="btn-pill btn-sage w-full px-8 py-4 sm:w-auto"
             >
-              Book Doggie Daycare
+              Ask about daycare
             </WagClubLink>
             <WagClubLink
               href={links.shop}
@@ -304,7 +304,7 @@ export default function WagClubPage() {
               event="wagclub_book_daycare_click"
               className="btn-pill bg-cream px-8 py-4 text-wag-sage hover:bg-blush hover:text-bark"
             >
-              Book Daycare on Rover
+              Ask about daycare
             </WagClubLink>
             <WagClubLink
               href={links.dayCamp}

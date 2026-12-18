@@ -11,7 +11,19 @@ export const metadata: Metadata = servicePageMetadata(
   "Contact Keep Waco Wagging about Platinum Scoops, pet care, dog-friendly directory listings, sponsorships, press, or community questions.",
 );
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ interest?: string }>;
+}) {
+  const params = await searchParams;
+  const interest =
+    params.interest?.toLowerCase() === "daycare"
+      ? "Daycare"
+      : params.interest?.toLowerCase() === "boarding"
+        ? "Boarding"
+        : "";
+
   return (
     <>
       <PageHeader
@@ -22,7 +34,7 @@ export default function ContactPage() {
       />
       <Section tone="paper">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.8fr]">
-          <ContactForm />
+          <ContactForm defaultInterest={interest} />
           <aside className="rounded-card bg-cream p-6 ring-1 ring-inset ring-clay/70">
             <h2 className="text-xl font-semibold">Direct contact</h2>
             <p className="mt-3 text-sm text-bark-soft">

@@ -124,6 +124,10 @@ export const cityConfig = {
     referralUrl: "https://www.rover.com/sit/jackyc91388",
     rating: "5.0",
     /** Verified public Rover stats — update here only. */
+    /**
+     * Older public review total. Do not print this on the site.
+     * The verified line is rating, Star Sitter, and repeatClients.
+     */
     reviewCount: 125,
     starSitter: true,
     headline: "Full-Time Pet Care Professionals",
@@ -134,7 +138,7 @@ export const cityConfig = {
    * Update here only — do not hardcode elsewhere.
    */
   trustSignals: {
-    repeatClients: 51,
+    repeatClients: 62,
     /** Leave unchanged until explicitly re-verified. */
     goodPupCertified: true,
   },
@@ -249,20 +253,32 @@ export const ctas = {
     href: "/dog-friendly-waco",
   },
   bookPetCare: {
-    label: "Book Pet Care",
+    label: "Request boarding on Rover",
     href: cityConfig.rover.profileUrl,
+  },
+  requestBoarding: {
+    label: "Request boarding",
+    href: "/dog-boarding-waco-tx",
+  },
+  askAboutDaycare: {
+    label: "Ask about daycare",
+    href: "/contact?interest=daycare",
+  },
+  getScoopingQuote: {
+    label: "Get a scooping quote",
+    href: cityConfig.sponsor.bookingUrl,
   },
   summerDaycare: {
     label: "See the Camp Clayton Calendar",
     href: "/camp-waco",
   },
   bookCampClayton: {
-    label: "Book a Day at Camp Clayton on Rover",
-    href: cityConfig.rover.profileUrl,
+    label: "Ask about daycare",
+    href: "/contact?interest=daycare",
   },
   bookDaycareRover: {
-    label: "Book Daycare on Rover",
-    href: cityConfig.rover.profileUrl,
+    label: "Ask about daycare",
+    href: "/contact?interest=daycare",
   },
   eventCare: {
     label: "Ask About Wedding Pet Care",

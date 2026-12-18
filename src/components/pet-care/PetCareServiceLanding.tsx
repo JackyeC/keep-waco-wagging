@@ -6,19 +6,46 @@ import {
   landingTestimonials,
   type PetCareLandingConfig,
 } from "@/data/petCareLandings";
-import { brandLanguage, cityConfig } from "@/lib/site";
-import { roverCredentialsLine } from "@/lib/roverCredentials";
+import { brandLanguage } from "@/lib/site";
 import { testimonialExcerpt } from "@/data/testimonials";
 import { roverPrices } from "@/data/rover";
 import { HolidaySchedule } from "@/components/holiday/HolidaySchedule";
 import { holidayCare } from "@/data/holidaySchedule";
+import { RoverTrustLink } from "@/components/RoverTrustLink";
+import { FirstVisitFacts } from "@/components/pet-care/FirstVisitFacts";
 
 function TrustStrip() {
   return (
-    <p className="mt-4 text-xs font-medium tracking-[0.14em] text-label-muted uppercase">
-      ★ {roverCredentialsLine} · {cityConfig.trustSignals.repeatClients} repeat
-      clients
+    <p className="mt-4 text-xs font-medium tracking-[0.08em] text-label-muted">
+      <RoverTrustLink />
     </p>
+  );
+}
+
+function LandingCta({
+  cta,
+  className,
+}: {
+  cta: { label: string; href: string; external?: boolean };
+  className: string;
+}) {
+  if (cta.external) {
+    return (
+      <a
+        href={cta.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {cta.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={cta.href} className={className}>
+      {cta.label}
+    </Link>
   );
 }
 
@@ -93,23 +120,21 @@ export function PetCareServiceLanding({
               <span className="text-wag-sage">{config.hero.startingRate}</span>
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={config.hero.primaryCta.href}
-                target="_blank"
-                rel="noopener noreferrer"
+              <LandingCta
+                cta={config.hero.primaryCta}
                 className="btn-pill btn-sage px-7 py-4"
-              >
-                {config.hero.primaryCta.label}
-              </a>
-              <a
-                href={config.hero.secondaryCta.href}
-                target="_blank"
-                rel="noopener noreferrer"
+              />
+              <LandingCta
+                cta={config.hero.secondaryCta}
                 className="btn-pill btn-rose-outline px-7 py-3.5"
-              >
-                {config.hero.secondaryCta.label}
-              </a>
+              />
             </div>
+            <a
+              href="#before-you-arrive"
+              className="mt-4 inline-block text-[12px] font-medium tracking-[0.12em] text-wag-sage uppercase underline decoration-border underline-offset-4 hover:text-rose-deep"
+            >
+              Hours, drop-off, and what to bring
+            </a>
           </div>
           <div className="relative aspect-[4/5] max-h-[440px] w-full overflow-hidden rounded-[28px] border border-border">
             <Image
@@ -315,6 +340,9 @@ export function PetCareServiceLanding({
           {config.pricing.title}
         </h2>
         <p className="dek mt-3 max-w-2xl text-[15px]">{config.pricing.intro}</p>
+        <div className="mt-7">
+          <FirstVisitFacts kind={config.serviceKind} />
+        </div>
         <div className="mt-7 overflow-hidden rounded-[20px] border border-border bg-soft-cream">
           <ul className="divide-y divide-border">
             {config.pricing.lines.map((line) => (
@@ -339,14 +367,10 @@ export function PetCareServiceLanding({
             {holidayCare.holidayPricingNote} {holidayCare.meetAndGreet}
           </p>
         ) : null}
-        <a
-          href={config.hero.primaryCta.href}
-          target="_blank"
-          rel="noopener noreferrer"
+        <LandingCta
+          cta={config.hero.primaryCta}
           className="btn-pill btn-sage mt-6 inline-flex px-7 py-3.5"
-        >
-          {config.hero.primaryCta.label}
-        </a>
+        />
       </section>
 
       {/* Reviews */}
@@ -420,14 +444,10 @@ export function PetCareServiceLanding({
             {config.closing.subtitle}
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a
-              href={config.hero.primaryCta.href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <LandingCta
+              cta={config.hero.primaryCta}
               className="btn-pill bg-cream px-8 py-4 text-wag-sage hover:bg-blush hover:text-bark"
-            >
-              {config.hero.primaryCta.label}
-            </a>
+            />
             <Link
               href="/pet-care"
               className="btn-pill border-[1.4px] border-cream/60 bg-transparent px-7 py-3.5 text-cream hover:bg-cream/15"

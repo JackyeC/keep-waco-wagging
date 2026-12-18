@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { MoveOnePurchase } from "@/components/weekend/MoveOnePurchase";
 import {
   weekendEdition,
   weekendParkPick,
@@ -8,14 +7,29 @@ import {
 } from "@/data/weekend";
 
 const homePicks = [
-  weekendSaturdayStops[0],
-  weekendSaturdayStops[1],
+  {
+    id: weekendSaturdayStops[0].id,
+    title: weekendSaturdayStops[0].title,
+    when: weekendSaturdayStops[0].when,
+    address: weekendSaturdayStops[0].address,
+    copy: weekendSaturdayStops[0].dogNote,
+    href: weekendSaturdayStops[0].directoryHref,
+  },
+  {
+    id: weekendSaturdayStops[1].id,
+    title: weekendSaturdayStops[1].title,
+    when: weekendSaturdayStops[1].when,
+    address: weekendSaturdayStops[1].address,
+    copy: weekendSaturdayStops[1].dogNote,
+    href: weekendSaturdayStops[1].directoryHref,
+  },
   {
     id: "park",
     title: weekendParkPick.title,
     when: weekendParkPick.when,
     address: weekendParkPick.address,
     copy: weekendParkPick.copy,
+    href: weekendParkPick.directoryHref,
   },
 ] as const;
 
@@ -29,8 +43,7 @@ export function HomeWeekendPreview() {
             {weekendEdition.title}
           </h2>
           <p className="dek mt-2 max-w-lg text-[15px]">
-            {weekendEdition.challenge} You don&apos;t have to spend extra — just
-            move one purchase you were already going to make.
+            Dog-friendly places to get out with your dog this weekend.
           </p>
         </div>
         <Link
@@ -42,9 +55,10 @@ export function HomeWeekendPreview() {
       </div>
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {homePicks.map((pick) => (
-          <article
+          <Link
             key={pick.id}
-            className="flex h-full flex-col rounded-[20px] border border-border bg-soft-cream p-6"
+            href={pick.href}
+            className="flex h-full flex-col rounded-[20px] border border-border bg-soft-cream p-6 transition-colors hover:border-rose"
           >
             <p className="text-[11px] font-medium tracking-[0.14em] text-wag-sage uppercase">
               {pick.when}
@@ -59,11 +73,11 @@ export function HomeWeekendPreview() {
             <p className="mt-4 flex-1 text-[14.5px] leading-relaxed text-body-muted">
               {pick.copy}
             </p>
-          </article>
+            <p className="mt-5 text-xs font-medium tracking-[0.12em] text-sage-700 uppercase">
+              See the listing →
+            </p>
+          </Link>
         ))}
-      </div>
-      <div className="mt-8">
-        <MoveOnePurchase variant="callout" />
       </div>
     </section>
   );

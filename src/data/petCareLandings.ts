@@ -5,6 +5,13 @@ import {
   roverPrices,
   roverPublicStartingRates,
 } from "@/data/rover";
+import {
+  boardingArrival,
+  boardingBringItems,
+  daycareAskPath,
+  daycareBringItems,
+  daytimeCare,
+} from "@/data/careVisit";
 import { brandLanguage, cityConfig, ctas } from "@/lib/site";
 import { roverCredentialsLine } from "@/lib/roverCredentials";
 
@@ -92,7 +99,7 @@ const roverBook = {
   external: true as const,
 };
 
-const trustMeta = `★ ${roverCredentialsLine} · ${cityConfig.trustSignals.repeatClients} repeat clients`;
+const trustMeta = roverCredentialsLine;
 
 const caregiverBody = [
   rover.bio,
@@ -190,7 +197,7 @@ export const boardingLanding: PetCareLandingConfig = {
     body: [
       "We take introductions slowly because how a stay starts matters. New dogs are given time to settle in and meet the group one at a time.",
       "Compatibility and individual temperament matter in a home-based setting. We pay attention to how a dog settles into the environment and interacts with the group, rather than treating every dog the same way.",
-      "A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method. For a new guest, we may recommend a daycare / trial day before a longer boarding stay so we can see how they do in the home first.",
+      "A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method. For a new guest, we may recommend a daycare / trial day before a longer boarding stay so we can see how they do in the home first. The first drop-off is a quick handoff at the door. Jackye and Todd orient the guest dog. New visitors do not walk the property, because that upsets the other dogs.",
     ],
   },
   fit: {
@@ -223,15 +230,7 @@ export const boardingLanding: PetCareLandingConfig = {
     title: "What to bring",
     intro:
       "Please pack what your dog needs for a familiar routine. Leave unnecessary toys, valuables, sentimental items, or other “precious” belongings at home so nothing important gets lost or chewed.",
-    items: [
-      "Their normal food (enough for the full stay)",
-      "Feeding instructions",
-      "Medications and medication instructions, when applicable",
-      "Collar or harness and leash",
-      "Their crate",
-      "Routine / care notes",
-      "Emergency contact information",
-    ],
+    items: [...boardingBringItems],
     note: "Crates are part of packing because we use them as appropriate for meals, rest, and decompression, not because dogs spend the entire stay crated.",
   },
   logistics: {
@@ -239,8 +238,7 @@ export const boardingLanding: PetCareLandingConfig = {
     items: [
       {
         title: "Scheduling",
-        detail:
-          "Request dates and arrival windows on Rover. Availability and final details are confirmed there.",
+        detail: boardingArrival,
       },
       {
         title: "Sitter pickup & drop-off",
@@ -308,8 +306,7 @@ export const boardingLanding: PetCareLandingConfig = {
     },
     {
       question: "How do drop-off and pickup work?",
-      answer:
-        "Coordinate timing on Rover. Optional sitter pickup and drop-off is listed as an add-on on the Rover rate card.",
+      answer: `${boardingArrival} ${daytimeCare.handoff} Optional sitter pickup and drop-off is listed as an add-on on the Rover rate card. Daycare and Camp Clayton drop-off and pickup are ${daytimeCare.hours}.`,
     },
     {
       question: "Do you send photos?",
@@ -369,23 +366,22 @@ export const daycareLanding: PetCareLandingConfig = {
   seo: {
     title: "Dog Daycare Waco TX | Small-Group Home Daycare | Platinum Scoops",
     description:
-      "Small-group, home-based dog daycare in Waco, TX with play, enrichment, and real rest. Pet care provided by Platinum Scoops. Request daycare on Rover.",
+      "Small-group, home-based dog daycare in Waco, TX with play, enrichment, and real rest. Pet care provided by Platinum Scoops. Ask Jackye and Todd about a day.",
   },
   hero: {
     eyebrow: "Daytime · small-group home daycare",
     h1: "Small-group dog daycare in",
     h1Accent: "Waco, TX",
     description:
-      "Home-based daytime care with supervised play, enrichment, and decompression. Built for Waco dogs who do better in a real home than a high-volume floor.",
-    startingRateLabel: "Public Rover rate",
-    startingRate: roverPublicStartingRates.daycare,
+      "Your dog spends the day with Jackye and Todd, with supervised play, time to rest, and photo updates so you can see how they're settling in.",
+    startingRateLabel: "Day rate",
+    startingRate: daytimeCare.rate,
     primaryCta: {
-      label: "Reserve Daycare on Rover",
-      href: roverBook.href,
-      external: true,
+      label: "Ask about daycare",
+      href: daycareAskPath,
     },
     secondaryCta: {
-      label: "See Rover Reviews",
+      label: "Rover profile for boarding and reviews",
       href: cityConfig.rover.profileUrl,
       external: true,
     },
@@ -400,7 +396,7 @@ export const daycareLanding: PetCareLandingConfig = {
     eyebrow: "A daycare day",
     title: "What a daycare day looks like",
     intro:
-      "Daycare here is not nonstop group play. Rest and decompression are part of good care. Timing is coordinated on Rover rather than published as a rigid public clock.",
+      "Daycare here is not nonstop group play. Rest and decompression are part of good care. The day runs from 8 AM to 6 PM, and the exact rhythm flexes with the dogs in the house.",
     blocks: [
       {
         title: "Arrival & decompression",
@@ -430,7 +426,7 @@ export const daycareLanding: PetCareLandingConfig = {
       {
         title: "Pickup",
         detail:
-          "Pickup timing is confirmed on Rover. Optional daily sitter pickup or drop-off is listed as an add-on.",
+          "Pickup is during open hours, 8 AM to 6 PM. Optional daily sitter pickup or drop-off is listed as an add-on.",
       },
     ],
   },
@@ -439,7 +435,7 @@ export const daycareLanding: PetCareLandingConfig = {
     body: [
       "We take introductions slowly because how a day starts matters. New dogs are given time to settle in and meet the group one at a time.",
       "Compatibility and individual temperament matter in a home-based, intentionally managed setting with room for rest and decompression.",
-      "A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method. A daycare / trial day is often the best first step, and for boarding guests who are new to us, we may recommend a daycare day before a longer stay.",
+      "A meet and greet with Jackye and Todd is required before a first stay. We do not use dog-to-dog meet-and-greets as the primary evaluation method. A daycare / trial day is often the best first step, and for boarding guests who are new to us, we may recommend a daycare day before a longer stay. The first drop-off is a quick handoff at the door. Jackye and Todd orient the guest dog. New visitors do not walk the property, because that upsets the other dogs.",
     ],
   },
   fit: {
@@ -454,7 +450,7 @@ export const daycareLanding: PetCareLandingConfig = {
     items: [
       {
         title: "Puppies",
-        detail: `Puppy daycare is listed on Rover (${roverPrices.daycare.puppy}). Share age, vaccination status notes you provide on Rover, and energy level when requesting.`,
+        detail: `Puppy daycare adds ${roverPrices.daycare.puppy.replace(/^\+/, "")}. Share age and energy level when you ask about a day.`,
       },
       {
         title: "Shy or selective dogs",
@@ -471,26 +467,20 @@ export const daycareLanding: PetCareLandingConfig = {
   bring: {
     title: "What to bring",
     intro:
-      "For a daycare day, bring what your dog needs for comfort and any daytime care instructions. Confirm packing details on Rover for your dog.",
-    items: [
-      "Leash / harness for handoff",
-      "Food if your dog eats during daycare hours",
-      "Medication with dosing notes (if needed)",
-      "Any written routine or trigger notes",
-    ],
-    note: "Drop-off and pickup times are confirmed on Rover. This site does not publish a rigid public schedule.",
+      "For a daycare day, bring what your dog needs for comfort and any daytime care instructions.",
+    items: [...daycareBringItems],
+    note: `${daytimeCare.dropOff} ${daytimeCare.handoff}`,
   },
   logistics: {
     title: "Hours, drop-off, and pickup",
     items: [
       {
         title: "Scheduling",
-        detail:
-          "Daycare timing is appointment-based through Rover. Weekday patterns are common; confirm your window when you request care.",
+        detail: `${daytimeCare.sameService} Open ${daytimeCare.hours}. ${daytimeCare.dropOff}`,
       },
       {
         title: "Optional transport",
-        detail: `Daily sitter pickup or drop-off is listed on Rover at ${roverPrices.daycare.pickupDropoffPerDay}.`,
+        detail: `Optional daily sitter pickup or drop-off is ${roverPrices.daycare.pickupDropoffPerDay}.`,
       },
       {
         title: "Updates",
@@ -505,13 +495,13 @@ export const daycareLanding: PetCareLandingConfig = {
     ],
   },
   pricing: {
-    title: "Daycare rates on Rover",
+    title: "Daycare rates",
     intro:
-      `The day rate is ${roverPrices.daycare.standard}, including holidays and peak dates. Final price and terms are confirmed on Rover when you request care.`,
+      `The day rate is ${daytimeCare.rate}, including holidays and peak dates. Ask Jackye and Todd and they will confirm the day with you.`,
     lines: [
       {
         label: "Daycare (starting)",
-        price: roverPublicStartingRates.daycare,
+        price: daytimeCare.rate,
       },
       { label: "Additional dog", price: roverPrices.daycare.additionalDog },
       { label: "Puppy rate", price: roverPrices.daycare.puppy },
@@ -524,7 +514,7 @@ export const daycareLanding: PetCareLandingConfig = {
         price: roverPrices.daycare.pickupDropoffPerDay,
       },
     ],
-    note: rover.pricingNote,
+    note: "Add-on prices are the current published rates. Jackye and Todd confirm the day, including any add-ons, when you ask.",
   },
   faqs: [
     {
@@ -544,7 +534,7 @@ export const daycareLanding: PetCareLandingConfig = {
     },
     {
       question: "Do you accept puppies?",
-      answer: `Puppy daycare is listed on Rover at ${roverPrices.daycare.puppy}. Confirm age and care notes when you request a day.`,
+      answer: `Puppy daycare adds ${roverPrices.daycare.puppy.replace(/^\+/, "")}. Share age and energy level when you ask about a day.`,
     },
     {
       question: "What if my dog is shy?",
@@ -554,17 +544,16 @@ export const daycareLanding: PetCareLandingConfig = {
     {
       question: "What should I bring?",
       answer:
-        "Leash/harness for handoff, food if they eat during the day, medication with instructions if needed, and any routine notes. Confirm details on Rover.",
+        "Leash or harness for handoff, food if they eat during the day, medication with instructions if needed, and any routine notes.",
     },
     {
       question: "How do I book?",
       answer:
-        "Reserve a day on Rover through the profile linked from this page. That is where availability is confirmed.",
+        "Ask Jackye and Todd about a day and they will confirm it with you. The Rover profile linked on this page is for boarding requests and reviews.",
     },
     {
       question: "What are drop-off and pickup times?",
-      answer:
-        "Arrival and pickup arrangements are confirmed as part of booking on Rover. This site does not publish a rigid public schedule.",
+      answer: `${daytimeCare.hours}. ${daytimeCare.dropOff} ${daytimeCare.handoff}`,
     },
     {
       question: "Do you send updates?",
@@ -579,7 +568,7 @@ export const daycareLanding: PetCareLandingConfig = {
     {
       question: "Is this the same as Camp Clayton?",
       answer:
-        "Camp Clayton is our themed take on this same doggie daycare. You are still booking daytime care with Jackye and Todd, with a different weekly theme layered in. See /camp-waco for the calendar, or book a day on Rover.",
+        "Camp Clayton is our themed take on this same doggie daycare. You are still asking about daytime care with Jackye and Todd, with a different weekly theme layered in. See /camp-waco for the calendar. Hours and the day rate match regular daycare.",
     },
   ],
   photos: [
@@ -608,8 +597,8 @@ export const daycareLanding: PetCareLandingConfig = {
   ],
   closing: {
     eyebrow: "Need a daytime care plan?",
-    title: "Reserve daycare on Rover",
-    scriptWord: "Rover",
+    title: "Ask about daycare",
+    scriptWord: "daycare",
     subtitle: `${brandLanguage.petCareProvided} ${trustMeta}`,
   },
 };
