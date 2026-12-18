@@ -10,7 +10,11 @@ import {
   holidayPortraitRateNote,
   type DaycareTheme,
 } from "@/data/summerDaycare";
-import { getThemeGallery } from "@/data/summerDaycarePhotos";
+import {
+  christmasInJulyArchive,
+  getThemeGallery,
+  type CampArchivePhoto,
+} from "@/data/summerDaycarePhotos";
 import { cityConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +41,66 @@ function RoverBookButton({
     >
       {label}
     </a>
+  );
+}
+
+function ArchivePhoto({
+  photo,
+  sizes,
+}: {
+  photo: CampArchivePhoto;
+  sizes: string;
+}) {
+  return (
+    <figure className="min-w-0">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-clay">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          loading="lazy"
+          className="object-cover"
+          style={
+            photo.objectPosition
+              ? { objectPosition: photo.objectPosition }
+              : undefined
+          }
+        />
+      </div>
+      <figcaption className="mt-1.5 text-[12px] leading-snug text-label-muted">
+        {photo.label}
+      </figcaption>
+    </figure>
+  );
+}
+
+function ChristmasInJulyGroup() {
+  const [hero, ...rest] = christmasInJulyArchive.photos;
+
+  return (
+    <div>
+      <h3 className="font-display text-lg font-semibold text-serif-ink">
+        {christmasInJulyArchive.title}
+      </h3>
+      <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
+        {hero ? (
+          <ArchivePhoto
+            photo={hero}
+            sizes="(max-width: 1024px) 92vw, 680px"
+          />
+        ) : null}
+        <div className="grid grid-cols-2 gap-3">
+          {rest.map((photo) => (
+            <ArchivePhoto
+              key={photo.src}
+              photo={photo}
+              sizes="(max-width: 640px) 46vw, 240px"
+            />
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -330,14 +394,15 @@ export function SummerCampCalendar({
             Completed Camp Clayton weeks move here automatically. Weeks stay
             hidden until we have real photos from that theme.
           </p>
-          {pastGroups.length === 0 ? (
-            <p className="mt-5 text-[14.5px] text-label-muted">
-              Photos from past Camp Clayton weeks will appear here as we add
-              them.
-            </p>
-          ) : (
-            <div className="mt-6 space-y-8">
-              {pastGroups.map((group) => (
+          <div className="mt-6 space-y-8">
+            <ChristmasInJulyGroup />
+            {pastGroups.length === 0 ? (
+              <p className="text-[14.5px] text-label-muted">
+                Photos from past Camp Clayton weeks will appear here as we add
+                them.
+              </p>
+            ) : (
+              pastGroups.map((group) => (
                 <div key={`${group.year}-${group.month}`}>
                   <p className="text-xs font-medium tracking-[0.16em] text-label-muted uppercase">
                     {group.month} {group.year}
@@ -353,9 +418,9 @@ export function SummerCampCalendar({
                     ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
+              ))
+            )}
+          </div>
         </details>
       )}
 

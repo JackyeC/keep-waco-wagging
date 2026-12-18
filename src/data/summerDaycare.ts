@@ -71,12 +71,12 @@ export const campClayton = {
     "our Waco home, serving dog families across the area",
   dailyRate: daycareRate,
   bookingUrl: cityConfig.rover.profileUrl,
-  hours: "Monday–Friday, 8 AM–6 PM",
-  hoursShort: "Monday–Friday · 8 AM–6 PM",
+  hours: "Every day, 8 AM–6 PM, including Christmas and New Year's",
+  hoursShort: "Every day · 8 AM–6 PM, including Christmas and New Year's",
   heatNote:
     "Waco-area summers get hot. We schedule active play for cooler parts of the day, keep fresh water available, use shaded and air-conditioned rest areas, and watch every dog for signs of overheating.",
   bookingNote: `Choose one day, several days or a regular weekday schedule. No full-week commitment is required. The day rate is ${daycareRate}, including holidays and peak dates. Rover confirms the price for your dates.`,
-  bookingRateLine: `${daycareRate} · Monday–Friday, 8 AM–6 PM`,
+  bookingRateLine: `${daycareRate} · Every day, 8 AM–6 PM, including Christmas and New Year's`,
 } as const;
 
 /** Shown with any camp week that lists holiday portraits. */

@@ -7,6 +7,7 @@ export type SiteRedirect = {
 /**
  * Permanent redirects. Wag Club aliases stay on /wagclub.
  * Old Shopify storefront paths send people to the KWW merch shop.
+ * Camp Clayton name variants send people to the public camp page.
  */
 export const permanentRedirects: SiteRedirect[] = [
   {
@@ -52,6 +53,36 @@ export const permanentRedirects: SiteRedirect[] = [
   {
     source: "/pages/shipping-and-production",
     destination: "/shop",
+    permanent: true,
+  },
+  {
+    source: "/camp-clayton",
+    destination: "/camp-waco",
+    permanent: true,
+  },
+  {
+    source: "/camp-clayton/:path*",
+    destination: "/camp-waco",
+    permanent: true,
+  },
+  {
+    source: "/campclayton",
+    destination: "/camp-waco",
+    permanent: true,
+  },
+  {
+    source: "/campclayton/:path*",
+    destination: "/camp-waco",
+    permanent: true,
+  },
+  {
+    source: "/camp_clayton",
+    destination: "/camp-waco",
+    permanent: true,
+  },
+  {
+    source: "/camp_clayton/:path*",
+    destination: "/camp-waco",
     permanent: true,
   },
 ];
