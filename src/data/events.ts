@@ -260,6 +260,29 @@ export const dogFriendlyEvents: DogFriendlyEvent[] = [
     lastVerified: "2026-11-29",
   },
   {
+    id: "doggie-day-at-the-will-dec-6-2026",
+    title: "Doggie Day at The Will",
+    start: "2026-12-06T12:00:00-06:00",
+    end: "2026-12-06T20:00:00-06:00",
+    dateLabel: "Sunday, December 6",
+    timeLabel: "12 to 8 PM",
+    venue: "The Will",
+    address: "5984 N. State Hwy 6, Waco, TX",
+    category: "Dogs welcome social",
+    dogPolicy:
+      "Well behaved dogs are welcome. Keep yours leashed and give other dogs space.",
+    cost: "No event admission is listed.",
+    requirements:
+      "Event details can change, so check The Will's listing before you go.",
+    whyShare:
+      "Brunch, live music, and a vendor market make for an easy Sunday out with your pup. It is also the last Sunday of the series, so it is a good one to catch.",
+    sourceUrl:
+      "https://www.thewillofwaco.com/event-details-registration/doggie-day-at-the-will-every-sunday-2026-08-23-12-00",
+    sourceLabel: "The Will",
+    featured: true,
+    lastVerified: "2026-12-02",
+  },
+  {
     id: "pet-circle-downtown-farmers-market-dec-12-2026",
     title: "Pet Circle at the Downtown Farmers Market",
     start: "2026-12-12T09:00:00-06:00",
