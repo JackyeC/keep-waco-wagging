@@ -159,6 +159,10 @@ export function Footer() {
           Privacy
         </Link>
         {" · "}
+        <Link href="/terms" className="hover:text-rose-deep">
+          Terms
+        </Link>
+        {" · "}
         <Link href="/affiliate-disclosure" className="hover:text-rose-deep">
           Affiliate disclosure
         </Link>
