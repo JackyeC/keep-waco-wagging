@@ -83,6 +83,27 @@ export default function PrivacyPage() {
           </div>
 
           <div>
+            <h2 className="text-lg font-semibold text-bark">Text messaging (SMS)</h2>
+            <p className="mt-2">
+              Text messaging opt-in data: We will not share your opt-in to an
+              SMS campaign with any third party for purposes unrelated to
+              providing you with the services of that campaign. All categories
+              of information described in this policy exclude text messaging
+              originator opt-in data and consent; this information will not be
+              shared with any third parties. We will not share your mobile
+              information with third parties or affiliates for marketing or
+              promotional purposes.
+            </p>
+            <p className="mt-3">
+              We may share your Personal Data, including your SMS opt-in or
+              consent status, with third parties that help us provide our
+              messaging services, including but not limited to platform
+              providers, phone companies, and other vendors who assist us in the
+              delivery of text messages.
+            </p>
+          </div>
+
+          <div>
             <h2 className="text-lg font-semibold text-bark">Retention & choices</h2>
             <p className="mt-2">
               We keep form and signup records as long as needed to respond and
@@ -112,16 +133,23 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-semibold text-bark">Updates</h2>
             <p className="mt-2">
               We may update this policy as the site grows. The date below
-              reflects the latest revision. Related disclosures:{" "}
+              reflects the latest revision. Related pages:{" "}
+              <Link
+                href="/terms"
+                className="text-wag-sage underline-offset-2 hover:underline"
+              >
+                Terms &amp; conditions
+              </Link>{" "}
+              and{" "}
               <Link
                 href="/affiliate-disclosure"
                 className="text-wag-sage underline-offset-2 hover:underline"
               >
-                Affiliate & sponsorship disclosure
+                Affiliate &amp; sponsorship disclosure
               </Link>
               .
             </p>
-            <p className="mt-3 text-xs text-label-muted">Last updated: July 29, 2026</p>
+            <p className="mt-3 text-xs text-label-muted">Last updated: December 27, 2026</p>
           </div>
         </div>
       </Section>

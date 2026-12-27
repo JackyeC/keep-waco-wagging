@@ -50,6 +50,7 @@ const INDEXABLE_STATIC_ROUTES: {
 
 const SITEMAP_EXCLUDED_PATHS = [
   "/privacy",
+  "/terms",
   "/affiliate-disclosure",
   "/submit-a-place",
   "/brand",
