@@ -76,15 +76,17 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(holidayCare.roverUrl, cityConfig.rover.referralUrl);
   });
 
-  it("says Christmas boarding is filling up and points people to camp days", () => {
+  it("says Christmas boarding is wrapped and New Year's is still ahead", () => {
     assert.equal(
       holidayScheduleLead,
-      "Thanksgiving and Hanukkah are wrapped, and Christmas boarding is filling up. New Year's is the boarding window still ahead. If you need care over Christmas, ask about camp days.",
+      "Thanksgiving, Hanukkah, and Christmas are wrapped. New Year's is the boarding window still ahead.",
     );
     assert.equal(
       byId.christmas.summary,
-      "Christmas boarding is filling up. Ask about camp days! 💜",
+      "Christmas boarding is done for this year. Thank you to every family who trusted us with their dog.",
     );
+    assert.equal(holidayScheduleLead.toLowerCase().includes("filling up"), false);
+    assert.equal(byId.christmas.summary.toLowerCase().includes("filling up"), false);
     assert.equal(byId.christmas.summary.toLowerCase().includes("book your"), false);
     const santa = daycareThemes.find((theme) => theme.name === "Santa Paws Week");
     assert.ok(santa);
@@ -102,7 +104,7 @@ describe("2026 holiday boarding windows", () => {
     assert.equal(holidayPortraitRateNote.includes("\u2014"), false);
     assert.equal(byId["new-years"].summary.includes("$10"), false);
     assert.match(byId["new-years"].summary, /Holiday pricing is shown on Rover at booking/);
-    for (const body of [holidayScheduleLead, byId.christmas.summary, santa.note ?? "", stayReportClosings.christmas]) {
+    for (const body of [santa.note ?? "", stayReportClosings.christmas]) {
       assert.equal(body.toLowerCase().includes("filling up"), true, body);
       assert.equal(body.toLowerCase().includes("booked"), false, body);
       assert.equal(body.toLowerCase().includes("spots"), false, body);

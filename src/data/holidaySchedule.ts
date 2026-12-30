@@ -32,14 +32,14 @@ export type HolidayWindow = {
   startsOn: string;
   endsOn: string;
   summary: string;
-  /** Christmas boarding is filling up. Do not apply this to other holidays. */
+  /** Christmas boarding was marked filling up during that window. Do not apply this to other holidays. */
   booked?: boolean;
   artwork?: { src: string; alt: string };
 };
 
-/** Lead line for the holiday schedule. Christmas boarding is not offered as open. */
+/** Lead line for the holiday schedule. Christmas boarding is wrapped; New Year's is still ahead. */
 export const holidayScheduleLead =
-  "Thanksgiving and Hanukkah are wrapped, and Christmas boarding is filling up. New Year's is the boarding window still ahead. If you need care over Christmas, ask about camp days.";
+  "Thanksgiving, Hanukkah, and Christmas are wrapped. New Year's is the boarding window still ahead.";
 
 export const holidayWindows: readonly HolidayWindow[] = [
   {
@@ -71,7 +71,7 @@ export const holidayWindows: readonly HolidayWindow[] = [
     startsOn: "2026-12-23",
     endsOn: "2026-12-27",
     summary:
-      "Christmas boarding is filling up. Ask about camp days! 💜",
+      "Christmas boarding is done for this year. Thank you to every family who trusted us with their dog.",
     booked: true,
     artwork: {
       src: "/pictures/holiday/christmas-illustration.webp",
