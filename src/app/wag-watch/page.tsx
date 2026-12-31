@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Bell } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -47,13 +48,18 @@ export default function WagWatchPage() {
               <Bell className="h-6 w-6" aria-hidden="true" />
             </span>
             <h2 className="heading mt-5 text-[1.6rem]">
-              First briefs are on the way
+              No current brief
             </h2>
             <p className="dek mt-3">
-              We&rsquo;re lining up the first Wag Watch updates — real, sourced,
-              and useful. Join the Wag Club and we&rsquo;ll send the important
-              ones straight to your inbox.
+              There isn&apos;t a Wag Watch update to read right now. The
+              dog-friendly directory is the place to look while the next
+              sourced brief is in draft.
             </p>
+            <div className="mt-6 flex justify-center">
+              <Link href="/dog-friendly-waco" className="btn-pill btn-sage px-7 py-3">
+                Explore dog-friendly Waco
+              </Link>
+            </div>
             <div className="mt-6 flex justify-center">
               <div className="[&_p]:text-body-muted">
                 <WagClubSignup id="wag-watch-signup" sourcePage="/wag-watch" variant="hero" />

@@ -8,6 +8,8 @@ const inputClass =
   "w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-bark ring-1 ring-inset ring-clay placeholder:text-bark-faint focus:outline-none focus:ring-2 focus:ring-sage-400 disabled:opacity-60";
 
 const interests = [
+  "Daycare",
+  "Boarding",
   "Platinum Scoops",
   "Pet care",
   "Directory",
@@ -16,7 +18,13 @@ const interests = [
   "Other",
 ];
 
-export function ContactForm() {
+export function ContactForm({
+  defaultInterest = "",
+}: {
+  defaultInterest?: string;
+}) {
+  const interestDefault = interests.includes(defaultInterest) ? defaultInterest : "";
+  const askingAboutDaycare = interestDefault === "Daycare";
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,12 +73,19 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="relative rounded-card bg-cream p-6 ring-1 ring-inset ring-clay/70 sm:p-8">
+      {askingAboutDaycare ? (
+        <p className="mb-5 text-sm leading-relaxed text-bark-soft">
+          Tell Jackye and Todd about your dog and the days you need. Daycare
+          and Camp Clayton are confirmed here. Open every day, 8 AM to 6 PM,
+          including weekends, Christmas, and New Year&apos;s. $35 per dog per day.
+        </p>
+      ) : null}
       <HoneypotField />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name"><input name="name" disabled={loading} className={inputClass} /></Field>
         <Field label="Email"><input name="email" type="email" required disabled={loading} className={inputClass} /></Field>
         <Field label="Interest" full>
-          <select name="interest" className={inputClass} defaultValue="" disabled={loading}>
+          <select name="interest" className={inputClass} defaultValue={interestDefault} disabled={loading}>
             <option value="" disabled>Choose an interest</option>
             {interests.map((interest) => <option key={interest}>{interest}</option>)}
           </select>

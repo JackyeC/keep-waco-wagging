@@ -1,12 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cityConfig } from "@/lib/site";
+import { roverCredentialChips } from "@/lib/roverCredentials";
 
 const trustChips = [
-  `${cityConfig.rover.rating} on Rover`,
-  `${cityConfig.rover.reviewCount} Rover reviews`,
-  "Rover Star Sitter",
-  "49 repeat clients",
+  ...roverCredentialChips(),
   "GoodPup Certified",
   "Family-run in Waco",
 ];

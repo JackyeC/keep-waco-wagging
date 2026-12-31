@@ -62,7 +62,8 @@ export default function PetCareHubPage() {
             </p>
             <p className="dek mt-4 max-w-md">
               Choose overnight boarding or daytime daycare to see how care works,
-              what it costs, and how to request dates on Rover.
+              what it costs, and how to ask. New boarding guests request dates
+              on Rover. Daycare is confirmed with Jackye and Todd.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/dog-boarding-waco-tx" className="btn-pill btn-sage px-7 py-4">
@@ -93,7 +94,7 @@ export default function PetCareHubPage() {
         <div className="text-center">
           <p className="eyebrow tracking-[0.22em]">Choose your path</p>
           <h2 className="heading mt-1.5 text-[38px]">
-            Boarding or daycare — pick the page that fits
+            Boarding or daycare, pick the page that fits
           </h2>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -175,7 +176,7 @@ export default function PetCareHubPage() {
         </div>
         <p className="mx-auto mt-6 max-w-xl text-center text-[13px] font-light text-body-muted-light">
           {brandLanguage.sponsorServices} Camp Clayton is our themed take on
-          the same home-based doggie daycare — not a separate facility or
+          the same home-based doggie daycare, not a separate facility or
           overnight camp.
         </p>
       </section>
@@ -186,31 +187,28 @@ export default function PetCareHubPage() {
             {cityConfig.founders.names}
           </p>
           <h2 className="mx-auto mt-3 max-w-xl font-display text-[36px] leading-tight font-medium">
-            Ready to request care on{" "}
-            <span className="font-script text-[42px] text-blush">Rover</span>?
+            Ready to ask{" "}
+            <span className="font-script text-[42px] text-blush">Jackye and Todd</span>?
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-[14px] font-light opacity-92">
-            {petCareProviderLine} Open the service page that matches your need,
-            then request dates on Rover.
+            {petCareProviderLine} Request boarding on Rover, or ask about daycare
+            and we will confirm the day with you.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/dog-boarding-waco-tx" className="btn-pill bg-cream px-7 py-3.5 text-wag-sage">
-              Boarding details
-            </Link>
-            <Link
-              href="/dog-daycare-waco-tx"
-              className="btn-pill border-[1.4px] border-cream/60 bg-transparent px-7 py-3.5 text-cream"
-            >
-              Daycare details
-            </Link>
             <a
               href={ctas.bookPetCare.href}
               target="_blank"
               rel="noopener noreferrer"
+              className="btn-pill bg-cream px-7 py-3.5 text-wag-sage"
+            >
+              Request boarding on Rover
+            </a>
+            <Link
+              href={ctas.askAboutDaycare.href}
               className="btn-pill border-[1.4px] border-cream/60 bg-transparent px-7 py-3.5 text-cream"
             >
-              Book on Rover
-            </a>
+              Ask about daycare
+            </Link>
           </div>
         </div>
       </section>

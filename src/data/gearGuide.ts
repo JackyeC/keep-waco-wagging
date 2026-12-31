@@ -75,8 +75,8 @@ export const gearGuideDepartments: GearGuideDepartment[] = [
       serviceCta: {
         headline: "Want your dog to try the setup?",
         copy: "See daycare and boarding availability with Platinum Scoops — home-based care with real routines, not chaos camp.",
-        buttonLabel: "Book Daycare or Boarding",
-        href: ctas.bookPetCare.href,
+        buttonLabel: "See boarding and daycare",
+        href: "/book",
       },
     },
     [

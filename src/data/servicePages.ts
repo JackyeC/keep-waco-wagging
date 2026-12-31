@@ -1,7 +1,8 @@
 import { designPhotos } from "@/data/designPhotos";
 import { weddingDogChaperone } from "@/data/eventCare";
-import { roverPrices } from "@/data/rover";
+import { daycareAskPath, daytimeCare } from "@/data/careVisit";
 import { cityConfig, ctas } from "@/lib/site";
+import { roverCredentialsLine } from "@/lib/roverCredentials";
 import type { IncludedItem, ServiceStep } from "@/components/service/ServicePageSections";
 
 export type ServiceCtaConfig = {
@@ -151,7 +152,7 @@ export const servicePages: Record<string, ServicePageConfig> = {
       eyebrow: "Home-based daycare & boarding",
       title: "A calm Waco home, not a kennel",
       scriptWord: "kennel",
-      metaLine: "★ 5.0 on Rover · 119 reviews · Star Sitter",
+      metaLine: roverCredentialsLine,
       description:
         "Your dog stays in our home with full-time attention: walks, enrichment, real rest, and daily photo updates. Bathed in the kitchen sink, dried with the good towels.",
       image: designPhotos.svcBoard,
@@ -350,8 +351,8 @@ export const servicePages: Record<string, ServicePageConfig> = {
       description:
         "Camp Clayton is our small-group, home-based doggie daycare in our Waco home, serving dog families across the area. Every dog gets one-on-one time, plenty of love, puzzles and Kongs, supervised play, real rest, and a spot on the couch with us. Every week brings a new theme, but every day is built around the dog in front of us.",
       facts: [
-        "Monday–Friday · 8 AM–6 PM",
-        `From ${roverPrices.daycare.standard}`,
+        daytimeCare.hoursShort,
+        daytimeCare.rate,
         "Small, carefully matched groups",
         "Meet-and-greet required",
       ],
@@ -361,9 +362,8 @@ export const servicePages: Record<string, ServicePageConfig> = {
         objectPosition: "center 28%",
       },
       primary: {
-        label: "Book a Day on Rover",
-        href: cityConfig.rover.profileUrl,
-        external: true,
+        label: "Ask about daycare",
+        href: daycareAskPath,
       },
       secondary: { label: "See What's Coming Up", href: "#calendar" },
     },
@@ -412,7 +412,7 @@ export const servicePages: Record<string, ServicePageConfig> = {
       {
         question: "Do I have to book the whole week?",
         answer:
-          "No. Choose one day, several days or a regular weekday schedule. No full-week commitment is required.",
+          "No. Choose one day, several days, or a regular schedule. No full-week commitment is required. Camp Clayton is open every day, including weekends, Christmas, and New Year's, from 8 AM to 6 PM.",
       },
       {
         question: "Is a meet-and-greet required?",
@@ -422,7 +422,7 @@ export const servicePages: Record<string, ServicePageConfig> = {
       {
         question: "How do I book Camp Clayton?",
         answer:
-          "Camp Clayton is doggie daycare. Reserve a day on Rover through Jackye and Todd's profile linked from this page. That is where availability is confirmed.",
+          "Ask Jackye and Todd about a day and they will confirm it with you. Camp Clayton is daytime care, open every day from 8 AM to 6 PM, including weekends, Christmas, and New Year's. The day rate is $35 per dog. The Rover profile is there for boarding requests and reviews.",
       },
     ],
     cta: {
@@ -430,11 +430,10 @@ export const servicePages: Record<string, ServicePageConfig> = {
       title: "Book a day at Camp Clayton",
       scriptWord: "Camp Clayton",
       subtitle:
-        `${roverPrices.daycare.standard} · Monday–Friday, 8 AM–6 PM. Choose one day, several days or a regular weekday schedule. No full-week commitment is required. Availability is confirmed on Rover.`,
+        `${daytimeCare.rate}. ${daytimeCare.hours}. Choose one day, several days, or a regular schedule. No full-week commitment is required.`,
       primary: {
-        label: "Book a Day on Rover",
-        href: cityConfig.rover.profileUrl,
-        external: true,
+        label: "Ask about daycare",
+        href: daycareAskPath,
       },
       secondary: { label: "Dog daycare details", href: "/dog-daycare-waco-tx" },
     },

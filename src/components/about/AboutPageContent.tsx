@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { designPhotos } from "@/data/designPhotos";
+import { RoverTrustLink } from "@/components/RoverTrustLink";
 import { brandLanguage, cityConfig, ctas } from "@/lib/site";
-import { roverCredentialsLine } from "@/lib/roverCredentials";
 
 export function AboutPageContent() {
   return (
@@ -118,9 +118,9 @@ export function AboutPageContent() {
             </div>
             <div>
               <p className="font-display text-[34px] font-bold text-wag-sage">
-                {cityConfig.rover.reviewCount}
+                {cityConfig.trustSignals.repeatClients}
               </p>
-              <p className="text-xs text-body-muted-light">Rover reviews</p>
+              <p className="text-xs text-body-muted-light">repeat clients</p>
             </div>
             <div>
               <p className="font-display text-[34px] font-bold text-wag-sage">
@@ -137,7 +137,7 @@ export function AboutPageContent() {
           </div>
         </div>
         <p className="mt-4 text-center text-xs text-label-muted">
-          {roverCredentialsLine}
+          <RoverTrustLink />
         </p>
       </section>
 

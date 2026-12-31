@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { MoveOnePurchase } from "@/components/weekend/MoveOnePurchase";
-import { ctas, cityConfig } from "@/lib/site";
+import { ctas } from "@/lib/site";
 import { servicePageMetadata } from "@/lib/metadata";
 import { getUpcomingEvents } from "@/data/events";
 import { HolidaySchedule } from "@/components/holiday/HolidaySchedule";
@@ -14,18 +14,14 @@ import {
   weekendSafetyNote,
   weekendSaturdayStops,
 } from "@/data/weekend";
-import {
-  campClayton,
-  getCurrentDaycareTheme,
-  getNextDaycareTheme,
-} from "@/data/summerDaycare";
+import { campClayton, getCampClaytonSchedule } from "@/data/summerDaycare";
 
 export const revalidate = 600;
 
 export const metadata: Metadata = servicePageMetadata(
   "/weekend",
   "Waco Dog Weekend | What to do with your dog in Waco",
-  "Recurring Saturday stops, a North Waco park pick, and the current Camp Clayton week — plus when to leave your dog home.",
+  "Recurring Saturday stops, a North Waco park pick, and the current Camp Clayton week, plus when to leave your dog home.",
 );
 
 function PlaceCard({
@@ -86,9 +82,9 @@ function PlaceCard({
 
 export default function WeekendPage() {
   const upcomingEvents = getUpcomingEvents().slice(0, 8);
-  const currentCamp = getCurrentDaycareTheme();
-  const campWeek = currentCamp ?? getNextDaycareTheme();
-  const campEyebrow = currentCamp
+  const campSchedule = getCampClaytonSchedule();
+  const campWeek = campSchedule.current ?? campSchedule.next;
+  const campEyebrow = campSchedule.current
     ? "This week at Camp Clayton"
     : "Up next at Camp Clayton";
 
@@ -198,8 +194,8 @@ export default function WeekendPage() {
               <Button href="/book" variant="sage" size="sm">
                 Book dog care
               </Button>
-              <Button href={cityConfig.rover.profileUrl} variant="secondary" size="sm">
-                Reserve Daycare on Rover
+              <Button href={ctas.askAboutDaycare.href} variant="secondary" size="sm">
+                {ctas.askAboutDaycare.label}
               </Button>
               <Button href="/dog-daycare-waco-tx" variant="secondary" size="sm">
                 Doggie daycare
@@ -244,8 +240,8 @@ export default function WeekendPage() {
           {campClayton.bookingNote}
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Button href={ctas.bookCampClayton.href} variant="sage" size="lg">
-            Book a Day at Camp Clayton on Rover
+          <Button href={ctas.askAboutDaycare.href} variant="sage" size="lg">
+            {ctas.askAboutDaycare.label}
           </Button>
           <Button href="/camp-waco" variant="secondary" size="lg">
             See the Camp Clayton Calendar
