@@ -4,9 +4,9 @@
  */
 export const publicPageMeta = {
   home: {
-    title: "Keep Waco Wagging | Give Your Dog Their Best Waco Life",
+    title: "Camp Clayton | Themed Dog Daycare in Waco",
     description:
-      "Boarding, daycare, and pet waste removal in Waco, plus an honest local guide for dog parents who want the best possible life with their dogs.",
+      "Camp Clayton is themed dog daycare in Waco, plus home boarding and pet waste removal for dog parents who want the best possible life with their dogs.",
   },
   dogCare: {
     title: "Dog Care in Waco | Boarding, Daycare & Poop Scooping",

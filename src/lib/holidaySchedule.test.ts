@@ -70,7 +70,11 @@ describe("2026 holiday boarding windows", () => {
     assert.equal("holiday" in roverPrices.daycare, false);
     assert.equal(roverPrices.daycare.standard, "$35 per day");
     assert.equal(holidayCare.daycareRate, "$35 per dog per day");
-    assert.match(holidayCare.daycareHours, /Monday through Friday, 8 AM to 6 PM/);
+    assert.match(
+      holidayCare.daycareHours,
+      /every day, 8 AM to 6 PM, including Christmas and New Year's/,
+    );
+    assert.equal(holidayCare.daycareHours.toLowerCase().includes("monday"), false);
     assert.match(holidayCare.meetAndGreet, /meet and greet is required/);
     assert.equal(holidayCare.roverUrl, "https://www.rover.com/sit/jackyc91388");
     assert.equal(holidayCare.roverUrl, cityConfig.rover.referralUrl);
@@ -164,6 +168,8 @@ describe("photo placeholders", () => {
     for (const photo of holidayRealPhotos) {
       assert.equal(photo.alt.includes("Shiloh"), false);
       assert.equal(photo.caption.includes("Shiloh"), false);
+      assert.equal(photo.src.toLowerCase().includes("yappy"), false);
+      assert.equal(photo.caption.toLowerCase().includes("yappy"), false);
     }
     for (const window of holidayWindows) {
       if (!window.artwork) continue;

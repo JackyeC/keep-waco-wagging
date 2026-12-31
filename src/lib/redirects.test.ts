@@ -9,6 +9,21 @@ describe("permanent redirects", () => {
     assert.equal(wagClub?.permanent, true);
   });
 
+  it("sends Camp Clayton name variants to /camp-waco", () => {
+    for (const source of [
+      "/camp-clayton",
+      "/camp-clayton/:path*",
+      "/campclayton",
+      "/campclayton/:path*",
+      "/camp_clayton",
+      "/camp_clayton/:path*",
+    ]) {
+      const rule = permanentRedirects.find((entry) => entry.source === source);
+      assert.equal(rule?.destination, "/camp-waco", source);
+      assert.equal(rule?.permanent, true, source);
+    }
+  });
+
   it("sends leftover Shopify paths to /shop", () => {
     for (const source of [
       "/store",

@@ -207,6 +207,13 @@
     color: var(--color-rose-deep);
   }
 
+  /* The desktop row is full once Camp Clayton is a top-level link. */
+  @media (width >= 64rem) and (width < 80rem) {
+    .site-header .nav-link {
+      letter-spacing: 0.06em;
+    }
+  }
+
   .btn-pill {
     display: inline-flex;
     align-items: center;

@@ -128,3 +128,50 @@ export function getThemeGallery(theme: DaycareTheme): CampClaytonPhoto[] {
     ];
   return named ? [...named] : [];
 }
+
+export type CampArchivePhoto = CampClaytonPhoto & {
+  label: string;
+};
+
+const julyLabel = "Christmas in July (July 2026)";
+
+/**
+ * Picked Camp Clayton photos for Past Camp Adventures.
+ * Fireplace shots are the July 2026 theme. The snowman is from Christmas 2025
+ * and stays in this group with its own label. It is not attached to the July week.
+ */
+export const christmasInJulyArchive = {
+  title: "Christmas in July",
+  photos: [
+    {
+      src: `${camp}/christmas/christmas-in-july-fireplace-1.webp`,
+      alt: "Smiling black and tan dog in a red holiday bandana sitting in front of a Christmas fireplace backdrop and decorated tree during Christmas in July at Camp Clayton",
+      label: julyLabel,
+      objectPosition: "center center",
+    },
+    {
+      src: `${camp}/christmas/christmas-in-july-fireplace-2.webp`,
+      alt: "Fluffy merle dog with one blue eye wearing a green Santa print bandana, posing in front of holiday stockings and a Christmas tree",
+      label: julyLabel,
+      objectPosition: "center 28%",
+    },
+    {
+      src: `${camp}/christmas/christmas-in-july-fireplace-3.webp`,
+      alt: "Small terrier with big upright ears wearing red plaid holiday pajamas in front of a Christmas fireplace backdrop",
+      label: julyLabel,
+      objectPosition: "center center",
+    },
+    {
+      src: `${camp}/christmas/christmas-in-july-fireplace-4.webp`,
+      alt: "Small black dog in a red Ho Ho Santa bandana sitting on a cozy bed with holiday rope toys in front of a fireplace backdrop",
+      label: julyLabel,
+      objectPosition: "center center",
+    },
+    {
+      src: `${camp}/christmas/christmas-snowman-costume-1.webp`,
+      alt: "Brindle and white puppy in a snowman costume with a carrot nose and top hat, carrying a candy cane chew",
+      label: "Christmas 2025",
+      objectPosition: "center 22%",
+    },
+  ],
+} as const satisfies { title: string; photos: readonly CampArchivePhoto[] };

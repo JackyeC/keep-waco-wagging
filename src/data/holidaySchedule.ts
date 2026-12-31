@@ -11,7 +11,7 @@ export const holidayCare = {
   publicNightly: "$50 per night, fees included",
   holidayPricingNote: "Holiday pricing is shown on Rover at booking.",
   daycareRate: "$35 per dog per day",
-  daycareHours: "Monday through Friday, 8 AM to 6 PM",
+  daycareHours: "every day, 8 AM to 6 PM, including Christmas and New Year's",
   meetAndGreet: "A meet and greet is required before a first stay.",
   existingClients: "Existing clients book directly.",
   newCustomers: "New customers book through Rover.",
@@ -58,7 +58,7 @@ export const holidayWindows: readonly HolidayWindow[] = [
     startsOn: "2026-12-04",
     endsOn: "2026-12-12",
     summary:
-      "If you are traveling for Hanukkah, we would love to have your dog. Book the nights you need. Weekday daycare still runs Monday through Friday.",
+      "If you are traveling for Hanukkah, we would love to have your dog. Book the nights you need. Camp is open every day, 8 AM to 6 PM, including weekends.",
     artwork: {
       src: "/pictures/holiday/hanukkah-illustration.webp",
       alt: "Illustration of a painted dog resting beside nine Hanukkah candles, not a photograph of a client dog.",
@@ -132,9 +132,9 @@ export const holidayRealPhotos = [
     caption: "A real Camp Clayton yard photo",
   },
   {
-    src: "/pictures/yappy-hours/IMG_3544.webp",
-    alt: "Dogs and guests at a Yappy Hour at Brotherwell Brewing in Waco",
-    caption: "A real Yappy Hour in Waco",
+    src: "/pictures/camp-clayton/life-group-rest.webp",
+    alt: "Dogs resting together on the tile and turf during a quiet break at Camp Clayton",
+    caption: "A real Camp Clayton rest photo",
   },
 ] as const;
 

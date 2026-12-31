@@ -17,11 +17,15 @@ describe("audited page titles and descriptions", () => {
     }
   });
 
-  it("names boarding, daycare, and pet waste removal on the homepage", () => {
-    const description = publicPageMeta.home.description.toLowerCase();
-    assert.equal(description.includes("waco"), true);
-    assert.equal(description.includes("boarding"), true);
-    assert.equal(description.includes("daycare"), true);
-    assert.equal(description.includes("pet waste removal"), true);
+  it("names Camp Clayton and themed dog daycare on the homepage", () => {
+    const description = publicPageMeta.home.description;
+    const lower = description.toLowerCase();
+    assert.ok(description.length <= 155, `${description.length}`);
+    assert.equal(lower.includes("camp clayton"), true);
+    assert.equal(lower.includes("themed dog daycare in waco"), true);
+    assert.equal(lower.includes("boarding"), true);
+    assert.equal(lower.includes("daycare"), true);
+    assert.equal(lower.includes("pet waste removal"), true);
+    assert.equal(publicPageMeta.home.title.toLowerCase().includes("camp clayton"), true);
   });
 });

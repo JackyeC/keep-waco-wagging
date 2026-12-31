@@ -99,7 +99,7 @@ sentence bridging *this* update to a camp day. Make it follow from the item.
 
 - Heat item → "On days the pavement's too hot to walk, camp is indoor-and-shade play with real rest built in."
 - Event item → "Not every dog loves a crowd. Camp Clayton is a small, matched playgroup instead."
-- Closure item → "Park closed? Camp Clayton runs Monday through Friday, 8–6."
+- Closure item → "Park closed? Camp Clayton is open every day, 8 AM–6 PM, including Christmas and New Year's."
 
 Never promise what camp doesn't do. Existing clients book directly; Rover is the
 channel for new clients.

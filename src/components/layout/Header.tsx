@@ -5,24 +5,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { BrandWordmark } from "@/components/layout/BrandWordmark";
-import { ctas, servicesNav } from "@/lib/site";
+import { ctas, primaryNav, servicesNav } from "@/lib/site";
 import { useDialogFocus } from "@/lib/focusTrap";
 import { cn } from "@/lib/utils";
 
 /**
- * Primary chrome — dog-parent jobs first.
- * Dog Care keeps the existing service dropdown; other items come from mainNav.
+ * Primary chrome. Camp Clayton is a top-level link. Dog Care keeps the
+ * service dropdown, with Camp Clayton first inside it too.
  */
-const primaryNav = [
-  { label: "Dog Care", href: "/dog-care", isServices: true },
-  { label: "Dog-Friendly Waco", href: "/dog-friendly-waco" },
-  { label: "Dog Match", href: "/dog-match" },
-  { label: "Wag Watch", href: "/wag-watch" },
-  { label: "Weekend", href: "/weekend" },
-  { label: "Shop", href: "/shop" },
-  { label: "Wag Club", href: "/#wag-club" },
-] as const;
-
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   if (href.startsWith("/#")) return false;
@@ -71,7 +61,7 @@ export function Header() {
 
   return (
     <header className="site-header">
-      <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-3 lg:gap-8">
+      <div className="mx-auto flex max-w-[1200px] items-center gap-4 px-6 py-3 lg:gap-3 xl:gap-8">
         <BrandWordmark />
 
         <nav
@@ -90,7 +80,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "nav-link inline-flex items-center gap-0.5 px-2.5 py-2",
+                    "nav-link inline-flex shrink-0 items-center gap-0.5 px-1 py-2 whitespace-nowrap xl:px-2.5",
                     isActive(pathname, item.href) && "text-serif-ink",
                   )}
                   aria-expanded={servicesOpen}
@@ -138,7 +128,7 @@ export function Header() {
                 key={item.label}
                 href={item.href}
                 className={cn(
-                  "nav-link px-2.5 py-2",
+                  "nav-link shrink-0 px-1 py-2 whitespace-nowrap xl:px-2.5",
                   isActive(pathname, item.href) && "text-serif-ink",
                 )}
               >
@@ -199,16 +189,18 @@ export function Header() {
             <p className="mt-3 px-3 text-xs font-medium tracking-[0.16em] text-label-muted uppercase">
               Dog Care
             </p>
-            {servicesNav.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={closeMobile}
-                className="px-3 py-2 text-sm text-bark-soft hover:text-rose-deep"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {servicesNav
+              .filter((link) => !primaryNav.some((item) => item.href === link.href))
+              .map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMobile}
+                  className="px-3 py-2 text-sm text-bark-soft hover:text-rose-deep"
+                >
+                  {link.label}
+                </Link>
+              ))}
           </nav>
         </div>
       )}
