@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { HoneypotField } from "@/components/HoneypotField";
+import { SMS_CONSENT_LABEL } from "@/lib/smsConsent";
 
 const inputClass =
   "w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-bark ring-1 ring-inset ring-clay placeholder:text-bark-faint focus:outline-none focus:ring-2 focus:ring-sage-400 disabled:opacity-60";
@@ -20,6 +22,7 @@ export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [smsConsent, setSmsConsent] = useState(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,6 +30,14 @@ export function ContactForm() {
     setError(null);
     const form = e.currentTarget;
     const fd = new FormData(form);
+    const phone = String(fd.get("phone") ?? "").trim();
+    const wantsSms = fd.get("smsConsent") === "yes";
+
+    if (wantsSms && !phone) {
+      setError("Please enter a phone number if you want text updates.");
+      setLoading(false);
+      return;
+    }
 
     try {
       const res = await fetch("/api/contact", {
@@ -37,6 +48,8 @@ export function ContactForm() {
           email: fd.get("email"),
           interest: fd.get("interest"),
           message: fd.get("message"),
+          phone,
+          smsConsent: wantsSms,
           _hp: fd.get("_hp"),
         }),
       });
@@ -44,6 +57,7 @@ export function ContactForm() {
       if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
       setSubmitted(true);
       form.reset();
+      setSmsConsent(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -75,6 +89,41 @@ export function ContactForm() {
             {interests.map((interest) => <option key={interest}>{interest}</option>)}
           </select>
         </Field>
+        <Field label="Phone (optional)" full>
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            required={smsConsent}
+            disabled={loading}
+            className={inputClass}
+          />
+        </Field>
+        <div className="sm:col-span-2">
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-bark">
+            <input
+              type="checkbox"
+              name="smsConsent"
+              value="yes"
+              checked={smsConsent}
+              onChange={(event) => setSmsConsent(event.target.checked)}
+              disabled={loading}
+              className="mt-1 h-4 w-4 shrink-0 rounded border-clay text-sage-600 focus:ring-sage-400"
+            />
+            <span>{SMS_CONSENT_LABEL}</span>
+          </label>
+          <p className="mt-2 pl-7 text-xs leading-relaxed text-bark-soft">
+            See our{" "}
+            <Link href="/terms" className="font-medium text-sage-700 underline-offset-2 hover:underline">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" className="font-medium text-sage-700 underline-offset-2 hover:underline">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </div>
         <Field label="Message" full><textarea name="message" rows={5} required disabled={loading} className={inputClass} /></Field>
       </div>
       {error && (

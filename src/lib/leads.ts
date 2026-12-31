@@ -3,6 +3,7 @@ import { isEmailConfigured, sendLeadNotification } from "@/lib/email";
 import { isLeadNotificationRecipientConfigured } from "@/lib/leadNotificationConfig";
 import { logLeadPipelineOutcome } from "@/lib/leadPipelineLog";
 import { formatLeadSignupEmail } from "@/lib/signup";
+import { appendSmsOptInToMessage } from "@/lib/smsConsent";
 
 export type SubmissionType =
   | "lead"
@@ -78,6 +79,32 @@ function formatPayload(
     .join("\n");
 }
 
+function hasContactSmsFields(payload: Record<string, unknown>): boolean {
+  return "phone" in payload || "sms_consent" in payload || "sms_consent_at" in payload;
+}
+
+function legacyContactMessagePayload(
+  payload: Record<string, unknown>,
+): Record<string, unknown> {
+  const phone = typeof payload.phone === "string" ? payload.phone : null;
+  const smsConsent = payload.sms_consent === true;
+  const smsConsentAt =
+    typeof payload.sms_consent_at === "string" ? payload.sms_consent_at : null;
+  const message = typeof payload.message === "string" ? payload.message : "";
+
+  return {
+    name: payload.name ?? null,
+    email: payload.email,
+    interest: payload.interest ?? null,
+    message: appendSmsOptInToMessage(message, {
+      phone,
+      smsConsent,
+      smsConsentAt,
+    }),
+    status: payload.status ?? "new",
+  };
+}
+
 /** Customer email for Resend replyTo — not used as the From address. */
 export function extractCustomerReplyTo(
   payload: Record<string, unknown>,
@@ -118,6 +145,15 @@ export async function saveSubmission(
       const { error } = await supabase.from(config.table).insert(payload);
       if (error) {
         console.error(`[supabase insert ${config.table}]`, error);
+        if (type === "contact_message" && hasContactSmsFields(payload)) {
+          const fallback = legacyContactMessagePayload(payload);
+          const retry = await supabase.from(config.table).insert(fallback);
+          if (retry.error) {
+            console.error(`[supabase insert ${config.table} fallback]`, retry.error);
+          } else {
+            stored = true;
+          }
+        }
       } else {
         stored = true;
       }

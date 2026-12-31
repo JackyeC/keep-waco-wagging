@@ -61,8 +61,16 @@ create table if not exists contact_messages (
   email text not null,
   interest text,
   message text not null,
+  phone text,
+  sms_consent boolean default false,
+  sms_consent_at timestamptz,
   status text default 'new'
 );
+
+-- Migration for existing projects:
+-- alter table contact_messages add column if not exists phone text;
+-- alter table contact_messages add column if not exists sms_consent boolean default false;
+-- alter table contact_messages add column if not exists sms_consent_at timestamptz;
 
 alter table leads enable row level security;
 alter table directory_submissions enable row level security;
